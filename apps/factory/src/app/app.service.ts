@@ -275,7 +275,7 @@ export class AppService implements OnModuleInit {
       }
 
       // --- Parse and execute reasoning ---
-      const settings = JSON.parse(content);
+      const settings = this.resolveEnvVars(JSON.parse(content));
 
       if (isHttpRequest && !['page', 'service', 'event', 'boost'].includes(settings.element)) {
         // for external calls, only 'page' and 'service' elements are allowed
