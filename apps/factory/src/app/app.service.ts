@@ -148,13 +148,13 @@ export class AppService implements OnModuleInit {
       let content: string | null;
 
       content = await promises.readFile(`${assets}/default.json`, 'utf8');
-      const defaultConfig = JSON.parse(content);
+      const defaultConfig = this.resolveEnvVars(JSON.parse(content));
 
       content = await promises.readFile(`${basePath}/common/config.json`, 'utf8');
-      const commonConfig = JSON.parse(content);
+      const commonConfig = this.resolveEnvVars(JSON.parse(content));
 
       content = await promises.readFile(`${basePath}/${digipair}/config.json`, 'utf8');
-      const config = JSON.parse(content);
+      const config = this.resolveEnvVars(JSON.parse(content));
 
       // --- Merge all roles configs recursively ---
       const defaultRoles = defaultConfig?.roles ?? {};
@@ -306,6 +306,22 @@ export class AppService implements OnModuleInit {
   }
 
   // --- UTILITIES ---
+  /** Recursively substitute ${VAR_NAME} occurrences in string values with process.env.VAR_NAME */
+  private resolveEnvVars(value: any): any {
+    if (typeof value === 'string') {
+      return value.replace(/\$\{(\w+)\}/g, (_, name) => process.env[name] ?? '');
+    }
+    if (Array.isArray(value)) {
+      return value.map(item => this.resolveEnvVars(item));
+    }
+    if (value && typeof value === 'object') {
+      return Object.fromEntries(
+        Object.entries(value).map(([key, val]) => [key, this.resolveEnvVars(val)]),
+      );
+    }
+    return value;
+  }
+
   private async tryRead(basePath: string | null): Promise<string | null> {
     if (basePath && existsSync(basePath)) {
       return promises.readFile(basePath, 'utf8');
@@ -330,7 +346,7 @@ export class AppService implements OnModuleInit {
     visited.add(roleName);
 
     const content = await promises.readFile(roleFile, 'utf8');
-    const config = JSON.parse(content);
+    const config = this.resolveEnvVars(JSON.parse(content));
 
     let mergedConfig = {};
 
