@@ -309,7 +309,13 @@ export class AppService implements OnModuleInit {
   /** Recursively substitute ${VAR_NAME} occurrences in string values with process.env.VAR_NAME */
   private resolveEnvVars(value: any): any {
     if (typeof value === 'string') {
-      return value.replace(/\$\{(\w+)\}/g, (_, name) => process.env[name] ?? '');
+      return value.replace(/\$\{(\w+)\}/g, (_, name) => {
+        if (process.env[name] === undefined) {
+          console.warn(`[digipair] Environment variable "${name}" is not defined (referenced as \${${name}} in a config file)`);
+          return '';
+        }
+        return process.env[name] as string;
+      });
     }
     if (Array.isArray(value)) {
       return value.map(item => this.resolveEnvVars(item));
