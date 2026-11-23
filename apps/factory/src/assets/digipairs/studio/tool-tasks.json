@@ -1591,7 +1591,7 @@
         "element": "setVariable",
         "properties": {
           "name": "taskGroups",
-          "value": "FEEL: flatten([for folder in variables.taskFolders return { id: folder.id, name: folder.name, tasks: for t in variables.sortedReasonings[get value(variables.taskFolderMap, id) = folder.id] return context put(context put(context put(t, \"moveTargets\", for f in variables.taskFolders return { folderId: f.id, folderName: f.name, taskId: t.id, isCurrent: f.id = get value(variables.taskFolderMap, t.id) }), \"prevId\", (sublist(for x in variables.sortedReasonings[get value(variables.taskFolderMap, id) = folder.id] return x.id, index of(for x in variables.sortedReasonings[get value(variables.taskFolderMap, id) = folder.id] return x.id, t.id)[1] - 1, 1))[1]), \"nextId\", (sublist(for x in variables.sortedReasonings[get value(variables.taskFolderMap, id) = folder.id] return x.id, index of(for x in variables.sortedReasonings[get value(variables.taskFolderMap, id) = folder.id] return x.id, t.id)[1] + 1, 1))[1]) }, [{ id: null, name: \"Sans dossier\", tasks: for t in variables.sortedReasonings[not(some folder in variables.taskFolders satisfies folder.id = get value(variables.taskFolderMap, id))] return context put(context put(context put(t, \"moveTargets\", for f in variables.taskFolders return { folderId: f.id, folderName: f.name, taskId: t.id, isCurrent: f.id = get value(variables.taskFolderMap, t.id) }), \"prevId\", (sublist(for x in variables.sortedReasonings[not(some folder in variables.taskFolders satisfies folder.id = get value(variables.taskFolderMap, id))] return x.id, index of(for x in variables.sortedReasonings[not(some folder in variables.taskFolders satisfies folder.id = get value(variables.taskFolderMap, id))] return x.id, t.id)[1] - 1, 1))[1]), \"nextId\", (sublist(for x in variables.sortedReasonings[not(some folder in variables.taskFolders satisfies folder.id = get value(variables.taskFolderMap, id))] return x.id, index of(for x in variables.sortedReasonings[not(some folder in variables.taskFolders satisfies folder.id = get value(variables.taskFolderMap, id))] return x.id, t.id)[1] + 1, 1))[1]) }]])"
+          "value": "FEEL: (for FS in [variables.taskFolders] return flatten([(if count(FS) = 0 then [] else for fi in 1..count(FS) return (for L in [variables.sortedReasonings[get value(variables.taskFolderMap, id) = FS[fi].id]] return { id: FS[fi].id, name: FS[fi].name, tasks: if count(L) = 0 then [] else for i in 1..count(L) return context put(context put(context put(L[i], \"moveTargets\", for f in FS return { folderId: f.id, folderName: f.name, taskId: L[i].id, isCurrent: f.id = get value(variables.taskFolderMap, L[i].id) }), \"prevId\", (for j in [i - 1] return if j > 0 then L[j].id else null)[1]), \"nextId\", (for j in [i + 1] return if j <= count(L) then L[j].id else null)[1]) })[1]), (for L in [variables.sortedReasonings[not(some folder in FS satisfies folder.id = get value(variables.taskFolderMap, id))]] return { id: null, name: \"Sans dossier\", tasks: if count(L) = 0 then [] else for i in 1..count(L) return context put(context put(context put(L[i], \"moveTargets\", for f in FS return { folderId: f.id, folderName: f.name, taskId: L[i].id, isCurrent: f.id = get value(variables.taskFolderMap, L[i].id) }), \"prevId\", (for j in [i - 1] return if j > 0 then L[j].id else null)[1]), \"nextId\", (for j in [i + 1] return if j <= count(L) then L[j].id else null)[1]) })]))[1]"
         }
       },
       {
@@ -1634,56 +1634,10 @@
               "properties": {
                 "execute": [
                   {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
+                    "library": "@digipair/skill-editor",
+                    "element": "digipairsSummary",
                     "properties": {
-                      "execute": [
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "toolInfos",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "digipair",
-                                "properties": {
-                                  "digipair": "FEEL: item"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "toolMetadata",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "metadata",
-                                "properties": {
-                                  "digipair": "FEEL: item"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "value": {
-                              "infos": "FEEL: variables.toolInfos",
-                              "metadata": "FEEL: context put(variables.toolMetadata, \"avatar\", null)"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    "conditions": {
-                      "each": "FEEL: for digipair in get entries(variables.digipair.libraries)[starts with(key, \"digipair:\")] return substring(digipair.key, 10)"
+                      "ids": "FEEL: for digipair in get entries(variables.digipair.libraries)[starts with(key, \"digipair:\")] return substring(digipair.key, 10)"
                     }
                   }
                 ]
@@ -1704,56 +1658,10 @@
               "properties": {
                 "execute": [
                   {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
+                    "library": "@digipair/skill-editor",
+                    "element": "digipairsSummary",
                     "properties": {
-                      "execute": [
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "toolInfos",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "digipair",
-                                "properties": {
-                                  "digipair": "FEEL:item"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "toolMetadata",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "metadata",
-                                "properties": {
-                                  "digipair": "FEEL: item"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "value": {
-                              "infos": "FEEL: variables.toolInfos",
-                              "metadata": "FEEL: context put(variables.toolMetadata, \"avatar\", null)"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    "conditions": {
-                      "each": "FEEL: for digipair in get entries(variables.digipair.roles)[starts with(key, \"digipair:\")] return substring(digipair.key, 10)"
+                      "ids": "FEEL: for digipair in get entries(variables.digipair.roles)[starts with(key, \"digipair:\")] return substring(digipair.key, 10)"
                     }
                   }
                 ]

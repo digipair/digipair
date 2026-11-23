@@ -89,6 +89,43 @@ class EditorService {
     return digipairs;
   }
 
+  async digipairsSummary(params: any, _pinsSettingsList: PinsSettings[], context: any) {
+    const {
+      path = context.privates?.EDITOR_PATH ??
+        (process.env['DIGIPAIR_FACTORY_PATH']
+          ? `${process.env['DIGIPAIR_FACTORY_PATH']}/digipairs`
+          : './factory/digipairs'),
+      prefixes = [],
+      ids: requestedIds,
+    } = params;
+
+    // Explicit ids (kept in the given order) avoid listing the whole digipairs directory
+    const candidates: string[] =
+      requestedIds ?? (await this.digipairs({ path }, _pinsSettingsList, context));
+    const ids = candidates.filter(
+      (id: string) =>
+        prefixes.length === 0 || prefixes.some((prefix: string) => id.startsWith(prefix)),
+    );
+
+    // Read configs in parallel and keep only the lightweight fields used by list pages
+    // (no avatar, no variables, no privates).
+    return Promise.all(
+      ids.map(async (id: string) => {
+        const config = JSON.parse(await promises.readFile(`${path}/${id}/config.json`, 'utf8'));
+
+        return {
+          infos: {
+            id,
+            name: config.name,
+            description: config.description,
+            digipair: config.digipair,
+          },
+          metadata: config.metadata ?? {},
+        };
+      }),
+    );
+  }
+
   async digipair(params: any, _pinsSettingsList: PinsSettings[], context: any) {
     const {
       path = context.privates?.EDITOR_PATH ??
@@ -311,6 +348,9 @@ export const setDigipair = (params: any, pinsSettingsList: PinsSettings[], conte
 
 export const digipairs = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
   new EditorService().digipairs(params, pinsSettingsList, context);
+
+export const digipairsSummary = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
+  new EditorService().digipairsSummary(params, pinsSettingsList, context);
 
 export const digipair = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
   new EditorService().digipair(params, pinsSettingsList, context);

@@ -2005,59 +2005,12 @@
                 "execute": [
                   {
                     "library": "@digipair/skill-editor",
-                    "element": "digipairs"
-                  },
-                  {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
+                    "element": "digipairsSummary",
                     "properties": {
-                      "execute": [
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "infos",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "digipair",
-                                "properties": {
-                                  "digipair": "{{item}}"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "metadata",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "metadata",
-                                "properties": {
-                                  "digipair": "{{item}}"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "value": {
-                              "infos": "FEEL: variables.infos",
-                              "metadata": "FEEL: context put(variables.metadata, \"avatar\", null)"
-                            }
-                          }
-                        }
+                      "prefixes": [
+                        "worker-",
+                        "role-worker-"
                       ]
-                    },
-                    "conditions": {
-                      "each": "FEEL: previous[starts with(item, \"worker-\") or starts with(item, \"role-worker-\")]"
                     }
                   }
                 ]
@@ -2071,38 +2024,7 @@
         "element": "setVariable",
         "properties": {
           "name": "digipairWorkers",
-          "execute": [
-            {
-              "library": "@digipair/skill-web",
-              "element": "executeFactory",
-              "properties": {
-                "execute": [
-                  {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
-                    "properties": {
-                      "execute": [
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "value": {
-                              "infos": "FEEL: item.infos",
-                              "metadata": "FEEL: item.metadata"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    "conditions": {
-                      "if": "FEEL: starts with(item.infos.digipair,\"worker-\")",
-                      "each": "FEEL: variables.digipairs"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "value": "FEEL: variables.digipairs[starts with(infos.digipair, \"worker-\")]"
         }
       },
       {
@@ -2110,38 +2032,7 @@
         "element": "setVariable",
         "properties": {
           "name": "digipairRoleWorkers",
-          "execute": [
-            {
-              "library": "@digipair/skill-web",
-              "element": "executeFactory",
-              "properties": {
-                "execute": [
-                  {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
-                    "properties": {
-                      "execute": [
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "value": {
-                              "infos": "FEEL: item.infos",
-                              "metadata": "FEEL: item.metadata"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    "conditions": {
-                      "if": "FEEL: starts with(item.infos.digipair,\"role-worker-\")",
-                      "each": "FEEL: variables.digipairs"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "value": "FEEL: variables.digipairs[starts with(infos.digipair, \"role-worker-\")]"
         }
       },
       {
@@ -2227,7 +2118,7 @@
         "element": "setVariable",
         "properties": {
           "name": "workerGroups",
-          "value": "FEEL: flatten([for folder in variables.folders[remote != true] return { id: folder.id, name: folder.name, folderPrevId: (sublist(for x in variables.folders[remote != true] return x.id, index of(for x in variables.folders[remote != true] return x.id, folder.id)[1] - 1, 1))[1], folderNextId: (sublist(for x in variables.folders[remote != true] return x.id, index of(for x in variables.folders[remote != true] return x.id, folder.id)[1] + 1, 1))[1], agents: for a in variables.sortedWorkers[metadata.remote != true and metadata.folder = folder.id] return context put(context put(context put(a, \"moveTargets\", for mf in variables.folders[remote != true] return { folderId: mf.id, folderName: mf.name, agentId: a.infos.id, isCurrent: mf.id = a.metadata.folder }), \"prevId\", (sublist(for x in variables.sortedWorkers[metadata.remote != true and metadata.folder = folder.id] return x.infos.id, index of(for x in variables.sortedWorkers[metadata.remote != true and metadata.folder = folder.id] return x.infos.id, a.infos.id)[1] - 1, 1))[1]), \"nextId\", (sublist(for x in variables.sortedWorkers[metadata.remote != true and metadata.folder = folder.id] return x.infos.id, index of(for x in variables.sortedWorkers[metadata.remote != true and metadata.folder = folder.id] return x.infos.id, a.infos.id)[1] + 1, 1))[1]) }, [{ id: null, name: \"Sans dossier\", agents: for a in variables.sortedWorkers[metadata.remote != true and not(some folder in variables.folders satisfies folder.id = metadata.folder)] return context put(context put(context put(a, \"moveTargets\", for mf in variables.folders[remote != true] return { folderId: mf.id, folderName: mf.name, agentId: a.infos.id, isCurrent: mf.id = a.metadata.folder }), \"prevId\", (sublist(for x in variables.sortedWorkers[metadata.remote != true and not(some folder in variables.folders satisfies folder.id = metadata.folder)] return x.infos.id, index of(for x in variables.sortedWorkers[metadata.remote != true and not(some folder in variables.folders satisfies folder.id = metadata.folder)] return x.infos.id, a.infos.id)[1] - 1, 1))[1]), \"nextId\", (sublist(for x in variables.sortedWorkers[metadata.remote != true and not(some folder in variables.folders satisfies folder.id = metadata.folder)] return x.infos.id, index of(for x in variables.sortedWorkers[metadata.remote != true and not(some folder in variables.folders satisfies folder.id = metadata.folder)] return x.infos.id, a.infos.id)[1] + 1, 1))[1]) }]])"
+          "value": "FEEL: (for FS in [variables.folders[remote != true]] return flatten([(if count(FS) = 0 then [] else for fi in 1..count(FS) return (for L in [variables.sortedWorkers[metadata.remote != true and metadata.folder = FS[fi].id]] return { id: FS[fi].id, name: FS[fi].name, folderPrevId: (for fj in [fi - 1] return if fj > 0 then FS[fj].id else null)[1], folderNextId: (for fj in [fi + 1] return if fj <= count(FS) then FS[fj].id else null)[1], agents: if count(L) = 0 then [] else for i in 1..count(L) return context put(context put(context put(L[i], \"moveTargets\", for mf in FS return { folderId: mf.id, folderName: mf.name, agentId: L[i].infos.id, isCurrent: mf.id = L[i].metadata.folder }), \"prevId\", (for j in [i - 1] return if j > 0 then L[j].infos.id else null)[1]), \"nextId\", (for j in [i + 1] return if j <= count(L) then L[j].infos.id else null)[1]) })[1]), (for L in [variables.sortedWorkers[metadata.remote != true and not(some folder in variables.folders satisfies folder.id = metadata.folder)]] return { id: null, name: \"Sans dossier\", agents: if count(L) = 0 then [] else for i in 1..count(L) return context put(context put(context put(L[i], \"moveTargets\", for mf in FS return { folderId: mf.id, folderName: mf.name, agentId: L[i].infos.id, isCurrent: mf.id = L[i].metadata.folder }), \"prevId\", (for j in [i - 1] return if j > 0 then L[j].infos.id else null)[1]), \"nextId\", (for j in [i + 1] return if j <= count(L) then L[j].infos.id else null)[1]) })]))[1]"
         }
       },
       {
@@ -2235,7 +2126,7 @@
         "element": "setVariable",
         "properties": {
           "name": "remoteWorkerGroups",
-          "value": "FEEL: flatten([for folder in variables.folders[remote = true] return { id: folder.id, name: folder.name, folderPrevId: (sublist(for x in variables.folders[remote = true] return x.id, index of(for x in variables.folders[remote = true] return x.id, folder.id)[1] - 1, 1))[1], folderNextId: (sublist(for x in variables.folders[remote = true] return x.id, index of(for x in variables.folders[remote = true] return x.id, folder.id)[1] + 1, 1))[1], agents: for a in variables.sortedWorkers[metadata.remote = true and metadata.folder = folder.id] return context put(context put(context put(a, \"moveTargets\", for mf in variables.folders[remote = true] return { folderId: mf.id, folderName: mf.name, agentId: a.infos.id, isCurrent: mf.id = a.metadata.folder }), \"prevId\", (sublist(for x in variables.sortedWorkers[metadata.remote = true and metadata.folder = folder.id] return x.infos.id, index of(for x in variables.sortedWorkers[metadata.remote = true and metadata.folder = folder.id] return x.infos.id, a.infos.id)[1] - 1, 1))[1]), \"nextId\", (sublist(for x in variables.sortedWorkers[metadata.remote = true and metadata.folder = folder.id] return x.infos.id, index of(for x in variables.sortedWorkers[metadata.remote = true and metadata.folder = folder.id] return x.infos.id, a.infos.id)[1] + 1, 1))[1]) }, [{ id: null, name: \"Sans dossier\", agents: for a in variables.sortedWorkers[metadata.remote = true and not(some folder in variables.folders satisfies folder.id = metadata.folder)] return context put(context put(context put(a, \"moveTargets\", for mf in variables.folders[remote = true] return { folderId: mf.id, folderName: mf.name, agentId: a.infos.id, isCurrent: mf.id = a.metadata.folder }), \"prevId\", (sublist(for x in variables.sortedWorkers[metadata.remote = true and not(some folder in variables.folders satisfies folder.id = metadata.folder)] return x.infos.id, index of(for x in variables.sortedWorkers[metadata.remote = true and not(some folder in variables.folders satisfies folder.id = metadata.folder)] return x.infos.id, a.infos.id)[1] - 1, 1))[1]), \"nextId\", (sublist(for x in variables.sortedWorkers[metadata.remote = true and not(some folder in variables.folders satisfies folder.id = metadata.folder)] return x.infos.id, index of(for x in variables.sortedWorkers[metadata.remote = true and not(some folder in variables.folders satisfies folder.id = metadata.folder)] return x.infos.id, a.infos.id)[1] + 1, 1))[1]) }]])"
+          "value": "FEEL: (for FS in [variables.folders[remote = true]] return flatten([(if count(FS) = 0 then [] else for fi in 1..count(FS) return (for L in [variables.sortedWorkers[metadata.remote = true and metadata.folder = FS[fi].id]] return { id: FS[fi].id, name: FS[fi].name, folderPrevId: (for fj in [fi - 1] return if fj > 0 then FS[fj].id else null)[1], folderNextId: (for fj in [fi + 1] return if fj <= count(FS) then FS[fj].id else null)[1], agents: if count(L) = 0 then [] else for i in 1..count(L) return context put(context put(context put(L[i], \"moveTargets\", for mf in FS return { folderId: mf.id, folderName: mf.name, agentId: L[i].infos.id, isCurrent: mf.id = L[i].metadata.folder }), \"prevId\", (for j in [i - 1] return if j > 0 then L[j].infos.id else null)[1]), \"nextId\", (for j in [i + 1] return if j <= count(L) then L[j].infos.id else null)[1]) })[1]), (for L in [variables.sortedWorkers[metadata.remote = true and not(some folder in variables.folders satisfies folder.id = metadata.folder)]] return { id: null, name: \"Sans dossier\", agents: if count(L) = 0 then [] else for i in 1..count(L) return context put(context put(context put(L[i], \"moveTargets\", for mf in FS return { folderId: mf.id, folderName: mf.name, agentId: L[i].infos.id, isCurrent: mf.id = L[i].metadata.folder }), \"prevId\", (for j in [i - 1] return if j > 0 then L[j].infos.id else null)[1]), \"nextId\", (for j in [i + 1] return if j <= count(L) then L[j].infos.id else null)[1]) })]))[1]"
         }
       }
     ]
