@@ -560,7 +560,7 @@
                                           "element": "setDigipair",
                                           "properties": {
                                             "digipair": "common",
-                                            "value": "FEEL: context put(previous, \"metadata\", context put(previous.metadata, \"toolFolders\", (if previous.metadata.toolFolders = null then [] else previous.metadata.toolFolders)[item.id != variables.deleteFolderId]))"
+                                            "value": "FEEL: context put(previous, \"metadata\", context put(context put(previous.metadata, \"toolFolders\", (if previous.metadata.toolFolders = null then [] else previous.metadata.toolFolders)[item.id != variables.deleteFolderId]), \"toolFolderMap\", context(get entries((if previous.metadata.toolFolderMap = null then context(for a in variables.digipairs[metadata.folder != null] return { key: a.infos.id, value: a.metadata.folder }) else previous.metadata.toolFolderMap))[value != variables.deleteFolderId])))"
                                           }
                                         },
                                         {
@@ -829,15 +829,15 @@
                                             "library": "@digipair/skill-editor",
                                             "element": "digipair",
                                             "properties": {
-                                              "digipair": "FEEL: variables.moveAgentId"
+                                              "digipair": "common"
                                             }
                                           },
                                           {
                                             "library": "@digipair/skill-editor",
                                             "element": "setDigipair",
                                             "properties": {
-                                              "digipair": "FEEL: variables.moveAgentId",
-                                              "value": "FEEL: context put(previous, \"metadata\", context put(previous.metadata, \"folder\", variables.moveFolderId))"
+                                              "digipair": "common",
+                                              "value": "FEEL: context put(previous, \"metadata\", context put(previous.metadata, \"toolFolderMap\", context put((if previous.metadata.toolFolderMap = null then context(for a in variables.digipairs[metadata.folder != null] return { key: a.infos.id, value: a.metadata.folder }) else previous.metadata.toolFolderMap), variables.moveAgentId, variables.moveFolderId)))"
                                             }
                                           },
                                           {
@@ -900,15 +900,15 @@
                                             "library": "@digipair/skill-editor",
                                             "element": "digipair",
                                             "properties": {
-                                              "digipair": "FEEL: variables.moveAgentId"
+                                              "digipair": "common"
                                             }
                                           },
                                           {
                                             "library": "@digipair/skill-editor",
                                             "element": "setDigipair",
                                             "properties": {
-                                              "digipair": "FEEL: variables.moveAgentId",
-                                              "value": "FEEL: context put(previous, \"metadata\", context put(previous.metadata, \"folder\", variables.moveFolderId))"
+                                              "digipair": "common",
+                                              "value": "FEEL: context put(previous, \"metadata\", context put(previous.metadata, \"toolFolderMap\", context put((if previous.metadata.toolFolderMap = null then context(for a in variables.digipairs[metadata.folder != null] return { key: a.infos.id, value: a.metadata.folder }) else previous.metadata.toolFolderMap), variables.moveAgentId, variables.moveFolderId)))"
                                             }
                                           },
                                           {
@@ -939,7 +939,7 @@
                                 "library": "@digipair/skill-web-spectrum",
                                 "element": "sp-menu-item",
                                 "properties": {
-                                  "textContent": "Remove"
+                                  "textContent": "Delete"
                                 },
                                 "events": {
                                   "click": [
@@ -1109,16 +1109,35 @@
         "library": "@digipair/skill-basic",
         "element": "setVariable",
         "properties": {
-          "name": "digipairTools",
-          "value": "FEEL: variables.digipairs[starts with(infos.digipair, \"tool-\")]"
-        }
-      },
-      {
-        "library": "@digipair/skill-basic",
-        "element": "setVariable",
-        "properties": {
-          "name": "digipairRoleTools",
-          "value": "FEEL: variables.digipairs[starts with(infos.digipair, \"role-tool-\")]"
+          "name": "commonFolders",
+          "execute": [
+            {
+              "library": "@digipair/skill-web",
+              "element": "executeFactory",
+              "properties": {
+                "execute": [
+                  {
+                    "library": "@digipair/skill-editor",
+                    "element": "digipair",
+                    "properties": {
+                      "digipair": "common"
+                    }
+                  },
+                  {
+                    "library": "@digipair/skill-basic",
+                    "element": "transform",
+                    "properties": {
+                      "value": {
+                        "folders": "FEEL: if previous.metadata.toolFolders = null then [] else previous.metadata.toolFolders",
+                        "order": "FEEL: if previous.metadata.toolOrder = null then [] else previous.metadata.toolOrder",
+                        "folderMap": "FEEL: previous.metadata.toolFolderMap"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
         }
       },
       {
@@ -1126,30 +1145,7 @@
         "element": "setVariable",
         "properties": {
           "name": "folders",
-          "execute": [
-            {
-              "library": "@digipair/skill-web",
-              "element": "executeFactory",
-              "properties": {
-                "execute": [
-                  {
-                    "library": "@digipair/skill-editor",
-                    "element": "digipair",
-                    "properties": {
-                      "digipair": "common"
-                    }
-                  },
-                  {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
-                    "properties": {
-                      "value": "FEEL: if previous.metadata.toolFolders = null then [] else previous.metadata.toolFolders"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "value": "FEEL: variables.commonFolders.folders"
         }
       },
       {
@@ -1157,30 +1153,31 @@
         "element": "setVariable",
         "properties": {
           "name": "toolOrder",
-          "execute": [
-            {
-              "library": "@digipair/skill-web",
-              "element": "executeFactory",
-              "properties": {
-                "execute": [
-                  {
-                    "library": "@digipair/skill-editor",
-                    "element": "digipair",
-                    "properties": {
-                      "digipair": "common"
-                    }
-                  },
-                  {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
-                    "properties": {
-                      "value": "FEEL: if previous.metadata.toolOrder = null then [] else previous.metadata.toolOrder"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "value": "FEEL: variables.commonFolders.order"
+        }
+      },
+      {
+        "library": "@digipair/skill-basic",
+        "element": "setVariable",
+        "properties": {
+          "name": "toolFolderMap",
+          "value": "FEEL: variables.commonFolders.folderMap"
+        }
+      },
+      {
+        "library": "@digipair/skill-basic",
+        "element": "setVariable",
+        "properties": {
+          "name": "digipairTools",
+          "value": "FEEL: for a in variables.digipairs[starts with(infos.digipair, \"tool-\")] return context put(a, \"metadata\", context put(a.metadata, \"folder\", if variables.toolFolderMap = null then a.metadata.folder else get value(variables.toolFolderMap, a.infos.id)))"
+        }
+      },
+      {
+        "library": "@digipair/skill-basic",
+        "element": "setVariable",
+        "properties": {
+          "name": "digipairRoleTools",
+          "value": "FEEL: for a in variables.digipairs[starts with(infos.digipair, \"role-tool-\")] return context put(a, \"metadata\", context put(a.metadata, \"folder\", if variables.toolFolderMap = null then a.metadata.folder else get value(variables.toolFolderMap, a.infos.id)))"
         }
       },
       {
