@@ -117,12 +117,988 @@
           },
           {
             "library": "web",
+            "element": "details",
+            "properties": {
+              "style": "margin: 5px 5px 15px 5px;"
+            },
+            "pins": [
+              {
+                "library": "web",
+                "element": "summary",
+                "properties": {
+                  "style": "cursor: pointer;\ncolor: #2680EB;"
+                },
+                "pins": [
+                  {
+                    "library": "@digipair/skill-web-font-awesome",
+                    "element": "digipair-font-awesome-icon",
+                    "properties": {
+                      "name": "folder-plus"
+                    }
+                  },
+                  {
+                    "library": "web",
+                    "element": "span",
+                    "properties": {
+                      "textContent": " New folder"
+                    }
+                  }
+                ]
+              },
+              {
+                "library": "web",
+                "element": "div",
+                "properties": {
+                  "style": "padding: 10px;\nmargin-top: 5px;\nborder: 1px solid #D5D5D5;\nborder-radius: 4px;\nmax-width: 640px;"
+                },
+                "pins": [
+                  {
+                    "library": "web",
+                    "element": "div",
+                    "properties": {
+                      "textContent": "A folder only exists through the agents it contains: to create it, choose an existing agent to put in it. It disappears when it no longer contains any agent.",
+                      "style": "color: #5F6C76;\nfont-size: 12px;\nmargin-bottom: 8px;"
+                    }
+                  },
+                  {
+                    "library": "web",
+                    "element": "div",
+                    "properties": {
+                      "style": "display: flex;\nflex-wrap: wrap;\ngap: 8px;\nalign-items: center;\nmargin: 5px 0;"
+                    },
+                    "pins": [
+                      {
+                        "library": "@digipair/skill-web-spectrum",
+                        "element": "sp-textfield",
+                        "properties": {
+                          "id": "new-folder-name-tool",
+                          "placeholder": "Folder name",
+                          "size": "s"
+                        }
+                      },
+                      {
+                        "library": "@digipair/skill-web-spectrum",
+                        "element": "sp-swatch-group",
+                        "properties": {
+                          "id": "new-folder-color-tool",
+                          "selects": "single",
+                          "size": "s",
+                          "selected": "FEEL: [\"#8B97A1\"]"
+                        },
+                        "pins": [
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#8B97A1",
+                              "value": "#8B97A1"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#E34850",
+                              "value": "#E34850"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#E68619",
+                              "value": "#E68619"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#DFBF00",
+                              "value": "#DFBF00"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#2D9D78",
+                              "value": "#2D9D78"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#2680EB",
+                              "value": "#2680EB"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#9256D9",
+                              "value": "#9256D9"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#D83790",
+                              "value": "#D83790"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "library": "web",
+                    "element": "div",
+                    "properties": {
+                      "style": "display: flex;\nflex-wrap: wrap;\ngap: 8px;\nalign-items: center;\nmargin: 5px 0;"
+                    },
+                    "pins": [
+                      {
+                        "library": "@digipair/skill-web-spectrum",
+                        "element": "sp-picker",
+                        "properties": {
+                          "id": "new-folder-item-tool",
+                          "label": "Existing agent to put in it",
+                          "size": "s"
+                        },
+                        "pins": [
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-menu-item",
+                            "properties": {
+                              "value": "{{item.infos.id}}",
+                              "textContent": "FEEL: item.infos.name + (if item.metadata.folder = null then \"\" else \" (\" + item.metadata.folder + \")\")"
+                            },
+                            "conditions": {
+                              "each": "FEEL: variables.digipairTools"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "library": "@digipair/skill-web-spectrum",
+                        "element": "sp-button",
+                        "properties": {
+                          "textContent": "Create",
+                          "variant": "accent",
+                          "size": "s"
+                        },
+                        "events": {
+                          "click": [
+                            {
+                              "library": "@digipair/skill-basic",
+                              "element": "setVariable",
+                              "properties": {
+                                "name": "toolNewFolderName",
+                                "execute": [
+                                  {
+                                    "library": "@digipair/skill-web-interact",
+                                    "element": "getAttribute",
+                                    "properties": {
+                                      "selector": "#new-folder-name-tool",
+                                      "attribute": "value"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "library": "@digipair/skill-basic",
+                              "element": "setVariable",
+                              "properties": {
+                                "name": "toolNewFolderColor",
+                                "execute": [
+                                  {
+                                    "library": "@digipair/skill-web-interact",
+                                    "element": "getAttribute",
+                                    "properties": {
+                                      "selector": "#new-folder-color-tool",
+                                      "attribute": "selected"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "library": "@digipair/skill-basic",
+                              "element": "setVariable",
+                              "properties": {
+                                "name": "toolNewFolderItem",
+                                "execute": [
+                                  {
+                                    "library": "@digipair/skill-web-interact",
+                                    "element": "getAttribute",
+                                    "properties": {
+                                      "selector": "#new-folder-item-tool",
+                                      "attribute": "value"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "library": "@digipair/skill-basic",
+                              "element": "setVariable",
+                              "properties": {
+                                "name": "toolNewFolderItems",
+                                "value": "FEEL: variables.digipairTools[item.infos.id = variables.toolNewFolderItem]"
+                              }
+                            },
+                            {
+                              "library": "@digipair/skill-basic",
+                              "element": "transform",
+                              "properties": {
+                                "execute": [
+                                  {
+                                    "library": "@digipair/skill-web",
+                                    "element": "executeFactory",
+                                    "properties": {
+                                      "execute": [
+                                        {
+                                          "library": "@digipair/skill-basic",
+                                          "element": "transform",
+                                          "properties": {
+                                            "execute": [
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "digipair",
+                                                "properties": {
+                                                  "digipair": "{{item.infos.id}}"
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "setDigipair",
+                                                "properties": {
+                                                  "digipair": "{{item.infos.id}}",
+                                                  "value": "FEEL: context merge(previous, { metadata: context merge(if previous.metadata = null then {} else previous.metadata, { folder: variables.toolNewFolderName, folderColor: if variables.toolNewFolderColor[1] = null then \"#8B97A1\" else variables.toolNewFolderColor[1] }) })"
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          "conditions": {
+                                            "each": "FEEL: variables.toolNewFolderItems"
+                                          }
+                                        },
+                                        {
+                                          "library": "@digipair/skill-git",
+                                          "element": "commit",
+                                          "conditions": {
+                                            "if": "FEEL: privates.GIT_COMMIT = true"
+                                          }
+                                        },
+                                        {
+                                          "library": "@digipair/skill-git",
+                                          "element": "push",
+                                          "conditions": {
+                                            "if": "FEEL: privates.GIT_PUSH = true"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "library": "@digipair/skill-web-interact",
+                                    "element": "refresh"
+                                  }
+                                ]
+                              },
+                              "conditions": {
+                                "if": "FEEL: variables.toolNewFolderName != null and string length(variables.toolNewFolderName) > 0 and count(variables.toolNewFolderItems) > 0"
+                              }
+                            },
+                            {
+                              "library": "@digipair/skill-basic",
+                              "element": "transform",
+                              "properties": {
+                                "execute": [
+                                  {
+                                    "library": "@digipair/skill-web-notification",
+                                    "element": "error",
+                                    "properties": {
+                                      "message": "Enter a folder name and choose the existing agent to put in it."
+                                    }
+                                  }
+                                ]
+                              },
+                              "conditions": {
+                                "if": "FEEL: not(variables.toolNewFolderName != null and string length(variables.toolNewFolderName) > 0 and count(variables.toolNewFolderItems) > 0)"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "library": "web",
             "element": "div",
             "properties": {
               "textContent": "You haven't created a tool agent yet? What are you waiting for?"
             },
             "conditions": {
               "if": "FEEL: count(variables.digipairTools) <= 0"
+            }
+          },
+          {
+            "library": "web",
+            "element": "details",
+            "properties": {
+              "id": "folder-tool-{{item.name}}",
+              "style": "border-left: 4px solid {{item.color}};\npadding-left: 8px;\nmargin: 8px 5px;"
+            },
+            "pins": [
+              {
+                "library": "web",
+                "element": "summary",
+                "properties": {
+                  "style": "cursor: pointer;\nmargin: 8px 0;\nfont-weight: bold;"
+                },
+                "pins": [
+                  {
+                    "library": "@digipair/skill-web-font-awesome",
+                    "element": "digipair-font-awesome-icon",
+                    "properties": {
+                      "name": "folder",
+                      "style": "color: {{item.color}};"
+                    }
+                  },
+                  {
+                    "library": "web",
+                    "element": "span",
+                    "properties": {
+                      "textContent": "FEEL: \" \" + item.name + \" (\" + string(count(item.items)) + \")\""
+                    }
+                  }
+                ]
+              },
+              {
+                "library": "web",
+                "element": "div",
+                "properties": {
+                  "style": "padding-left: 12px;"
+                },
+                "pins": [
+                  {
+                    "library": "web",
+                    "element": "div",
+                    "properties": {
+                      "style": "display: flex;\nflex-wrap: wrap;\ngap: 8px;\nalign-items: center;\nmargin: 5px 0;"
+                    },
+                    "pins": [
+                      {
+                        "library": "@digipair/skill-web-spectrum",
+                        "element": "sp-textfield",
+                        "properties": {
+                          "id": "rename-folder-tool-{{index}}",
+                          "value": "{{item.name}}",
+                          "size": "s"
+                        }
+                      },
+                      {
+                        "library": "@digipair/skill-web-spectrum",
+                        "element": "sp-button",
+                        "properties": {
+                          "textContent": "Rename",
+                          "variant": "secondary",
+                          "size": "s"
+                        },
+                        "events": {
+                          "click": [
+                            {
+                              "library": "@digipair/skill-basic",
+                              "element": "setVariable",
+                              "properties": {
+                                "name": "newFolderName",
+                                "execute": [
+                                  {
+                                    "library": "@digipair/skill-web-interact",
+                                    "element": "getAttribute",
+                                    "properties": {
+                                      "selector": "#rename-folder-tool-{{index}}",
+                                      "attribute": "value"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "library": "@digipair/skill-basic",
+                              "element": "transform",
+                              "properties": {
+                                "execute": [
+                                  {
+                                    "library": "@digipair/skill-web",
+                                    "element": "executeFactory",
+                                    "properties": {
+                                      "execute": [
+                                        {
+                                          "library": "@digipair/skill-basic",
+                                          "element": "transform",
+                                          "properties": {
+                                            "execute": [
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "digipair",
+                                                "properties": {
+                                                  "digipair": "{{item.infos.id}}"
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "setDigipair",
+                                                "properties": {
+                                                  "digipair": "{{item.infos.id}}",
+                                                  "value": "FEEL: context merge(previous, { metadata: context merge(if previous.metadata = null then {} else previous.metadata, { folder: variables.newFolderName, folderColor: item.metadata.folderColor }) })"
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          "conditions": {
+                                            "each": "FEEL: item.items"
+                                          }
+                                        },
+                                        {
+                                          "library": "@digipair/skill-git",
+                                          "element": "commit",
+                                          "conditions": {
+                                            "if": "FEEL: privates.GIT_COMMIT = true"
+                                          }
+                                        },
+                                        {
+                                          "library": "@digipair/skill-git",
+                                          "element": "push",
+                                          "conditions": {
+                                            "if": "FEEL: privates.GIT_PUSH = true"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "library": "@digipair/skill-web-interact",
+                                    "element": "refresh"
+                                  }
+                                ]
+                              },
+                              "conditions": {
+                                "if": "FEEL: variables.newFolderName != null and string length(variables.newFolderName) > 0"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "library": "@digipair/skill-web-spectrum",
+                        "element": "sp-swatch-group",
+                        "properties": {
+                          "id": "color-folder-tool-{{index}}",
+                          "selects": "single",
+                          "size": "s",
+                          "selected": "FEEL: [item.color]"
+                        },
+                        "pins": [
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#8B97A1",
+                              "value": "#8B97A1"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#E34850",
+                              "value": "#E34850"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#E68619",
+                              "value": "#E68619"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#DFBF00",
+                              "value": "#DFBF00"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#2D9D78",
+                              "value": "#2D9D78"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#2680EB",
+                              "value": "#2680EB"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#9256D9",
+                              "value": "#9256D9"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-swatch",
+                            "properties": {
+                              "color": "#D83790",
+                              "value": "#D83790"
+                            }
+                          }
+                        ],
+                        "events": {
+                          "change": [
+                            {
+                              "library": "@digipair/skill-basic",
+                              "element": "setVariable",
+                              "properties": {
+                                "name": "toolFolderColor",
+                                "execute": [
+                                  {
+                                    "library": "@digipair/skill-web-interact",
+                                    "element": "getAttribute",
+                                    "properties": {
+                                      "selector": "#color-folder-tool-{{index}}",
+                                      "attribute": "selected"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "library": "@digipair/skill-basic",
+                              "element": "transform",
+                              "properties": {
+                                "execute": [
+                                  {
+                                    "library": "@digipair/skill-web",
+                                    "element": "executeFactory",
+                                    "properties": {
+                                      "execute": [
+                                        {
+                                          "library": "@digipair/skill-basic",
+                                          "element": "transform",
+                                          "properties": {
+                                            "execute": [
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "digipair",
+                                                "properties": {
+                                                  "digipair": "{{item.infos.id}}"
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "setDigipair",
+                                                "properties": {
+                                                  "digipair": "{{item.infos.id}}",
+                                                  "value": "FEEL: context merge(previous, { metadata: context merge(if previous.metadata = null then {} else previous.metadata, { folder: item.metadata.folder, folderColor: variables.toolFolderColor[1] }) })"
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          "conditions": {
+                                            "each": "FEEL: item.items"
+                                          }
+                                        },
+                                        {
+                                          "library": "@digipair/skill-git",
+                                          "element": "commit",
+                                          "conditions": {
+                                            "if": "FEEL: privates.GIT_COMMIT = true"
+                                          }
+                                        },
+                                        {
+                                          "library": "@digipair/skill-git",
+                                          "element": "push",
+                                          "conditions": {
+                                            "if": "FEEL: privates.GIT_PUSH = true"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "library": "@digipair/skill-web-interact",
+                                    "element": "refresh"
+                                  }
+                                ]
+                              },
+                              "conditions": {
+                                "if": "FEEL: variables.toolFolderColor[1] != null"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "library": "@digipair/skill-web-spectrum",
+                        "element": "sp-button",
+                        "properties": {
+                          "textContent": "Delete folder",
+                          "variant": "negative",
+                          "treatment": "outline",
+                          "size": "s"
+                        },
+                        "events": {
+                          "click": [
+                            {
+                              "library": "@digipair/skill-web-notification",
+                              "element": "confirm",
+                              "properties": {
+                                "message": "Delete the folder \"{{item.name}}\" ? Its agents are kept and moved out of the folder.",
+                                "ok": [
+                                  {
+                                    "library": "@digipair/skill-web",
+                                    "element": "executeFactory",
+                                    "properties": {
+                                      "execute": [
+                                        {
+                                          "library": "@digipair/skill-basic",
+                                          "element": "transform",
+                                          "properties": {
+                                            "execute": [
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "digipair",
+                                                "properties": {
+                                                  "digipair": "{{item.infos.id}}"
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "setDigipair",
+                                                "properties": {
+                                                  "digipair": "{{item.infos.id}}",
+                                                  "value": "FEEL: context merge(previous, { metadata: context merge(if previous.metadata = null then {} else previous.metadata, { folder: null, folderColor: null }) })"
+                                                }
+                                              }
+                                            ]
+                                          },
+                                          "conditions": {
+                                            "each": "FEEL: item.items"
+                                          }
+                                        },
+                                        {
+                                          "library": "@digipair/skill-git",
+                                          "element": "commit",
+                                          "conditions": {
+                                            "if": "FEEL: privates.GIT_COMMIT = true"
+                                          }
+                                        },
+                                        {
+                                          "library": "@digipair/skill-git",
+                                          "element": "push",
+                                          "conditions": {
+                                            "if": "FEEL: privates.GIT_PUSH = true"
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "library": "@digipair/skill-web-interact",
+                                    "element": "refresh"
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "library": "web",
+                    "element": "div",
+                    "pins": [
+                      {
+                        "library": "@digipair/skill-web-spectrum",
+                        "element": "sp-card",
+                        "pins": [
+                          {
+                            "library": "web",
+                            "element": "img",
+                            "properties": {
+                              "src": "FEEL: item.metadata.avatar",
+                              "style": "height: 60px;",
+                              "slot": "preview"
+                            }
+                          }
+                        ],
+                        "properties": {
+                          "style": "overflow: hidden;\nmargin: 5px;\ncursor: pointer;",
+                          "id": "{{item.infos.id}}",
+                          "horizontal": true,
+                          "subheading": "{{item.infos.name}}"
+                        }
+                      },
+                      {
+                        "library": "@digipair/skill-web-spectrum",
+                        "element": "sp-overlay",
+                        "pins": [
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-popover",
+                            "pins": [
+                              {
+                                "library": "@digipair/skill-web-spectrum",
+                                "element": "sp-menu",
+                                "pins": [
+                                  {
+                                    "library": "@digipair/skill-web-spectrum",
+                                    "element": "sp-menu-item",
+                                    "properties": {
+                                      "textContent": "Settings",
+                                      "href": "/studio/tool-edit/{{item.infos.id}}"
+                                    }
+                                  },
+                                  {
+                                    "library": "@digipair/skill-web-spectrum",
+                                    "element": "sp-menu-item",
+                                    "properties": {
+                                      "textContent": "Task list",
+                                      "href": "/studio/tool-tasks/{{item.infos.id}}"
+                                    }
+                                  },
+                                  {
+                                    "library": "@digipair/skill-web-spectrum",
+                                    "element": "sp-menu-item",
+                                    "properties": {
+                                      "textContent": "Move to: {{item.name}}"
+                                    },
+                                    "events": {
+                                      "click": [
+                                        {
+                                          "library": "@digipair/skill-web",
+                                          "element": "executeFactory",
+                                          "properties": {
+                                            "execute": [
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "digipair",
+                                                "properties": {
+                                                  "digipair": "{{item.target.infos.id}}"
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "setDigipair",
+                                                "properties": {
+                                                  "digipair": "{{item.target.infos.id}}",
+                                                  "value": "FEEL: context merge(previous, { metadata: context merge(if previous.metadata = null then {} else previous.metadata, { folder: item.name, folderColor: item.color }) })"
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-git",
+                                                "element": "commit",
+                                                "conditions": {
+                                                  "if": "FEEL: privates.GIT_COMMIT = true"
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-git",
+                                                "element": "push",
+                                                "conditions": {
+                                                  "if": "FEEL: privates.GIT_PUSH = true"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "library": "@digipair/skill-web-interact",
+                                          "element": "refresh"
+                                        }
+                                      ]
+                                    },
+                                    "conditions": {
+                                      "each": "FEEL: for folder in variables.toolFolders return { name: folder.name, color: folder.color, target: item }",
+                                      "if": "FEEL: item.name != item.target.metadata.folder"
+                                    }
+                                  },
+                                  {
+                                    "library": "@digipair/skill-web-spectrum",
+                                    "element": "sp-menu-item",
+                                    "properties": {
+                                      "textContent": "Remove from folder"
+                                    },
+                                    "events": {
+                                      "click": [
+                                        {
+                                          "library": "@digipair/skill-web",
+                                          "element": "executeFactory",
+                                          "properties": {
+                                            "execute": [
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "digipair",
+                                                "properties": {
+                                                  "digipair": "{{item.infos.id}}"
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-editor",
+                                                "element": "setDigipair",
+                                                "properties": {
+                                                  "digipair": "{{item.infos.id}}",
+                                                  "value": "FEEL: context merge(previous, { metadata: context merge(if previous.metadata = null then {} else previous.metadata, { folder: null, folderColor: null }) })"
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-git",
+                                                "element": "commit",
+                                                "conditions": {
+                                                  "if": "FEEL: privates.GIT_COMMIT = true"
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-git",
+                                                "element": "push",
+                                                "conditions": {
+                                                  "if": "FEEL: privates.GIT_PUSH = true"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "library": "@digipair/skill-web-interact",
+                                          "element": "refresh"
+                                        }
+                                      ]
+                                    },
+                                    "conditions": {
+                                      "if": "FEEL: item.metadata.folder != null"
+                                    }
+                                  },
+                                  {
+                                    "library": "@digipair/skill-web-spectrum",
+                                    "element": "sp-menu-item",
+                                    "properties": {
+                                      "textContent": "Remove"
+                                    },
+                                    "events": {
+                                      "click": [
+                                        {
+                                          "library": "@digipair/skill-web-notification",
+                                          "element": "confirm",
+                                          "properties": {
+                                            "message": "Are you sure you want to delete \"{{item.infos.name}}\" ?",
+                                            "ok": [
+                                              {
+                                                "library": "@digipair/skill-web",
+                                                "element": "executeFactory",
+                                                "properties": {
+                                                  "execute": [
+                                                    {
+                                                      "library": "@digipair/skill-basic",
+                                                      "element": "setVariable",
+                                                      "properties": {
+                                                        "name": "reasonings",
+                                                        "execute": [
+                                                          {
+                                                            "library": "@digipair/skill-editor",
+                                                            "element": "reasonings",
+                                                            "properties": {
+                                                              "digipair": "{{item.infos.id}}"
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    },
+                                                    {
+                                                      "library": "@digipair/skill-editor",
+                                                      "element": "removeDigipair",
+                                                      "properties": {
+                                                        "digipair": "{{item.infos.id}}"
+                                                      }
+                                                    },
+                                                    {
+                                                      "library": "@digipair/skill-git",
+                                                      "element": "commit",
+                                                      "conditions": {
+                                                        "if": "FEEL: privates.GIT_COMMIT = true"
+                                                      }
+                                                    },
+                                                    {
+                                                      "library": "@digipair/skill-git",
+                                                      "element": "push",
+                                                      "conditions": {
+                                                        "if": "FEEL: privates.GIT_PUSH = true"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              },
+                                              {
+                                                "library": "@digipair/skill-web-interact",
+                                                "element": "refresh"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "library": "@digipair/skill-web-spectrum",
+                                    "element": "sp-menu-item",
+                                    "properties": {
+                                      "textContent": "Talk",
+                                      "href": "/{{item.infos.id}}/chat",
+                                      "target": "_blank"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ],
+                        "properties": {
+                          "trigger": "{{item.infos.id}}@click",
+                          "placement": "left-end"
+                        }
+                      }
+                    ],
+                    "conditions": {
+                      "each": "FEEL: item.items"
+                    }
+                  }
+                ]
+              }
+            ],
+            "conditions": {
+              "each": "FEEL: variables.toolFolders"
             }
           },
           {
@@ -176,6 +1152,117 @@
                             "properties": {
                               "textContent": "Task list",
                               "href": "/studio/tool-tasks/{{item.infos.id}}"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-menu-item",
+                            "properties": {
+                              "textContent": "Move to: {{item.name}}"
+                            },
+                            "events": {
+                              "click": [
+                                {
+                                  "library": "@digipair/skill-web",
+                                  "element": "executeFactory",
+                                  "properties": {
+                                    "execute": [
+                                      {
+                                        "library": "@digipair/skill-editor",
+                                        "element": "digipair",
+                                        "properties": {
+                                          "digipair": "{{item.target.infos.id}}"
+                                        }
+                                      },
+                                      {
+                                        "library": "@digipair/skill-editor",
+                                        "element": "setDigipair",
+                                        "properties": {
+                                          "digipair": "{{item.target.infos.id}}",
+                                          "value": "FEEL: context merge(previous, { metadata: context merge(if previous.metadata = null then {} else previous.metadata, { folder: item.name, folderColor: item.color }) })"
+                                        }
+                                      },
+                                      {
+                                        "library": "@digipair/skill-git",
+                                        "element": "commit",
+                                        "conditions": {
+                                          "if": "FEEL: privates.GIT_COMMIT = true"
+                                        }
+                                      },
+                                      {
+                                        "library": "@digipair/skill-git",
+                                        "element": "push",
+                                        "conditions": {
+                                          "if": "FEEL: privates.GIT_PUSH = true"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "library": "@digipair/skill-web-interact",
+                                  "element": "refresh"
+                                }
+                              ]
+                            },
+                            "conditions": {
+                              "each": "FEEL: for folder in variables.toolFolders return { name: folder.name, color: folder.color, target: item }",
+                              "if": "FEEL: item.name != item.target.metadata.folder"
+                            }
+                          },
+                          {
+                            "library": "@digipair/skill-web-spectrum",
+                            "element": "sp-menu-item",
+                            "properties": {
+                              "textContent": "Remove from folder"
+                            },
+                            "events": {
+                              "click": [
+                                {
+                                  "library": "@digipair/skill-web",
+                                  "element": "executeFactory",
+                                  "properties": {
+                                    "execute": [
+                                      {
+                                        "library": "@digipair/skill-editor",
+                                        "element": "digipair",
+                                        "properties": {
+                                          "digipair": "{{item.infos.id}}"
+                                        }
+                                      },
+                                      {
+                                        "library": "@digipair/skill-editor",
+                                        "element": "setDigipair",
+                                        "properties": {
+                                          "digipair": "{{item.infos.id}}",
+                                          "value": "FEEL: context merge(previous, { metadata: context merge(if previous.metadata = null then {} else previous.metadata, { folder: null, folderColor: null }) })"
+                                        }
+                                      },
+                                      {
+                                        "library": "@digipair/skill-git",
+                                        "element": "commit",
+                                        "conditions": {
+                                          "if": "FEEL: privates.GIT_COMMIT = true"
+                                        }
+                                      },
+                                      {
+                                        "library": "@digipair/skill-git",
+                                        "element": "push",
+                                        "conditions": {
+                                          "if": "FEEL: privates.GIT_PUSH = true"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                },
+                                {
+                                  "library": "@digipair/skill-web-interact",
+                                  "element": "refresh"
+                                }
+                              ]
+                            },
+                            "conditions": {
+                              "if": "FEEL: item.metadata.folder != null"
                             }
                           },
                           {
@@ -239,7 +1326,7 @@
                                       },
                                       {
                                         "library": "@digipair/skill-web-interact",
-                                        "element": "reload"
+                                        "element": "refresh"
                                       }
                                     ]
                                   }
@@ -268,7 +1355,7 @@
               }
             ],
             "conditions": {
-              "each": "FEEL: variables.digipairTools"
+              "each": "FEEL: variables.digipairTools[item.metadata.folder = null]"
             }
           },
           {
@@ -466,6 +1553,30 @@
                     }
                   }
                 ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "@digipair/skill-basic",
+        "element": "setVariable",
+        "properties": {
+          "name": "toolFolders",
+          "execute": [
+            {
+              "library": "@digipair/skill-basic",
+              "element": "transform",
+              "properties": {
+                "value": "FEEL: for f in distinct values(variables.digipairTools[item.metadata.folder != null].metadata.folder) return { name: f, color: if variables.digipairTools[item.metadata.folder = f and item.metadata.folderColor != null].metadata.folderColor[1] = null then \"#8B97A1\" else variables.digipairTools[item.metadata.folder = f and item.metadata.folderColor != null].metadata.folderColor[1], items: variables.digipairTools[item.metadata.folder = f] }"
+              }
+            },
+            {
+              "library": "@digipair/skill-basic",
+              "element": "sort",
+              "properties": {
+                "value": "FEEL: previous",
+                "path": "name"
               }
             }
           ]
