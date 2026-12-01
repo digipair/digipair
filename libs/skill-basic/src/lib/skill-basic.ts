@@ -26,6 +26,34 @@ class BasicService {
     return result;
   }
 
+  // Sorts a list (optionally on a dot path), case-insensitive for strings, empty values last
+  async sort(params: any, _pinsSettingsList: PinsSettings[], _context: any) {
+    const { value = [], path, order = 'asc' } = params;
+    const direction = order === 'desc' ? -1 : 1;
+    const getKey = (item: any) =>
+      path ? path.split('.').reduce((current: any, key: string) => current?.[key], item) : item;
+
+    return [...value].sort((a: any, b: any) => {
+      const keyA = getKey(a);
+      const keyB = getKey(b);
+
+      if (keyA === null || keyA === undefined) {
+        return keyB === null || keyB === undefined ? 0 : 1;
+      }
+      if (keyB === null || keyB === undefined) {
+        return -1;
+      }
+      if (typeof keyA === 'number' && typeof keyB === 'number') {
+        return (keyA - keyB) * direction;
+      }
+
+      return (
+        String(keyA).localeCompare(String(keyB), undefined, { sensitivity: 'base', numeric: true }) *
+        direction
+      );
+    });
+  }
+
   async interval(params: any, _pinsSettingsList: PinsSettings[], context: any) {
     const { time, execute } = params;
     const signal = context.protected?.signal;
@@ -116,6 +144,9 @@ export const setVariable = (params: any, pinsSettingsList: PinsSettings[], conte
 
 export const base64ToBuffer = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
   new BasicService().base64ToBuffer(params, pinsSettingsList, context);
+
+export const sort = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
+  new BasicService().sort(params, pinsSettingsList, context);
 
 export const interval = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
   new BasicService().interval(params, pinsSettingsList, context);

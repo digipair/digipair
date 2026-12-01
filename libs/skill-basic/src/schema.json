@@ -56,6 +56,61 @@
         }
       }
     },
+    "/sort": {
+      "post": {
+        "tags": [
+          "web",
+          "service",
+          "spatial"
+        ],
+        "summary": "Sort a list",
+        "description": "Sorts a list of values or objects. Strings are compared without case sensitivity and empty values are put at the end.",
+        "parameters": [
+          {
+            "name": "value",
+            "summary": "List",
+            "required": true,
+            "description": "List to sort",
+            "schema": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          {
+            "name": "path",
+            "summary": "Path",
+            "required": false,
+            "description": "Dot path of the field to sort on (e.g. infos.name). Sorts on the values themselves if empty",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "summary": "Order",
+            "required": false,
+            "description": "asc (default) or desc",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-events": [],
+        "responses": {
+          "200": {
+            "description": "Sorted list (the given list is not modified)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/setVariable": {
       "post": {
         "tags": [
