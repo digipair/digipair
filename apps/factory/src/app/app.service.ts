@@ -2,6 +2,9 @@ import { executePinsList, config } from '@digipair/engine';
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import { existsSync, promises } from 'fs';
 import * as path from 'path';
+import { ENV_FUNCTIONS } from './functions/env.functions';
+
+config.set('DIGIPAIR_FUNCTIONS', ENV_FUNCTIONS);
 
 config.set('ALIAS', [
   {
