@@ -32,14 +32,14 @@ const DIGIPAIR_FUNCTIONS = {
   snakeCase: (value: string) => snakeCase(value),
 };
 
-type CONFIG_KEY = 'BASE_URL' | 'LIBRARIES' | 'ALIAS' | 'LOGGER' | 'FUNCTIONS';
+type CONFIG_KEY = 'BASE_URL' | 'LIBRARIES' | 'ALIAS' | 'LOGGER' | 'DIGIPAIR_FUNCTIONS';
 const globalInstance: any = typeof window === 'undefined' ? global : window;
 const _config = (globalInstance.__DIGIPAIR_CONFIG__ = globalInstance.__DIGIPAIR_CONFIG__ ?? {
   LIBRARIES: {} as { [key: string]: any },
   BASE_URL: 'https://cdn.jsdelivr.net/npm' as string,
   ALIAS: [] as Alias[],
-  FUNCTIONS: {} as { [key: string]: (...args: any[]) => any },
   LOGGER: (level: string, path: string, message: string, context: any, data?: any) => {},
+  DIGIPAIR_FUNCTIONS: {},
 });
 const isRemoteVersion = /^https?:\/\/[^\s/$.?#].[^\s]*$/;
 
@@ -55,19 +55,13 @@ const isPinsSettings = (value: any): boolean => {
 export const config = {
   set: (key: CONFIG_KEY, value: any) => {
     _config[key] =
-      (key === 'LIBRARIES' || key === 'FUNCTIONS') && _config[key]
+      (key === 'LIBRARIES' || key === 'DIGIPAIR_FUNCTIONS') && _config[key]
         ? { ..._config[key], ...value }
         : value;
   },
   log: (level: string, path: string, message: string, context: any, data?: any) =>
     _config.LOGGER(level, path, message, context, data),
 };
-
-// Functions registered by the host application (config FUNCTIONS) extend the built-in ones
-const getFunctions = () => ({
-  ...DIGIPAIR_FUNCTIONS,
-  ...(_config.FUNCTIONS ?? {}),
-});
 
 export const applyTemplate = (value: any, context: any) => {
   let result = value;
@@ -79,13 +73,15 @@ export const applyTemplate = (value: any, context: any) => {
       const path = result.replace(/^EVALUATE:/, '');
       result = evaluateFeel(path, {
         ...context,
-        ...getFunctions(),
+        ...DIGIPAIR_FUNCTIONS,
+        ..._config.DIGIPAIR_FUNCTIONS,
       });
     } else if (result.startsWith('FEEL:')) {
       const path = result.replace(/^FEEL:/, '');
       result = evaluateFeel(path, {
         ...context,
-        ...getFunctions(),
+        ...DIGIPAIR_FUNCTIONS,
+        ..._config.DIGIPAIR_FUNCTIONS,
       });
     } else if (result.startsWith('CEL:')) {
       const path = result.replace(/^CEL:/, '');
@@ -94,7 +90,10 @@ export const applyTemplate = (value: any, context: any) => {
         {
           ...context,
         },
-        getFunctions(),
+        {
+          ...DIGIPAIR_FUNCTIONS,
+          ..._config.DIGIPAIR_FUNCTIONS,
+        },
       );
     } else {
       const template = Handlebars.compile(value, { noEscape: true });

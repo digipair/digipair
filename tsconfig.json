@@ -236,6 +236,12 @@
     },
     {
       "path": "./libs/skill-opencode"
+    },
+    {
+      "path": "./libs/skill-tak"
+    },
+    {
+      "path": "./libs/skill-archive"
     }
   ]
 }

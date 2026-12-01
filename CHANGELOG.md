@@ -1,3 +1,70 @@
+## 0.146.1 (2026-11-27)
+
+This was a version bump only, there were no code changes.
+
+## 0.146.0 (2026-11-27)
+
+### 🚀 Features
+
+- add skill-archive ([4a4bf9e5](https://github.com/digipair/digipair/commit/4a4bf9e5))
+- improve skill-archive ([63cab7c5](https://github.com/digipair/digipair/commit/63cab7c5))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
+## 0.145.1 (2026-11-25)
+
+This was a version bump only, there were no code changes.
+
+## 0.145.0 (2026-11-25)
+
+### 🚀 Features
+
+- update skill-tak schema ([18aeed284](https://github.com/digipair/digipair/commit/18aeed284))
+- remove .claude ([a97cfcd6f](https://github.com/digipair/digipair/commit/a97cfcd6f))
+- remove .claude ([68d509827](https://github.com/digipair/digipair/commit/68d509827))
+- update File schema ([398de1b83](https://github.com/digipair/digipair/commit/398de1b83))
+- add send-mail cc and bcc management ([e037b4612](https://github.com/digipair/digipair/commit/e037b4612))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
+## 0.144.2 (2026-10-07)
+
+### 🚀 Features
+
+- update factory ([2569d25dd](https://github.com/digipair/digipair/commit/2569d25dd))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
+## 0.144.1 (2026-10-07)
+
+### 🚀 Features
+
+- update skill-tak ([806bebea](https://github.com/digipair/digipair/commit/806bebea))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
+## 0.144.0 (2026-10-06)
+
+### 🚀 Features
+
+- add skill-tak ([5b5684433](https://github.com/digipair/digipair/commit/5b5684433))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
+## 0.143.0 (2026-09-16)
+
+This was a version bump only, there were no code changes.
+
 ## 0.141.3 (2026-08-29)
 
 ### 🚀 Features

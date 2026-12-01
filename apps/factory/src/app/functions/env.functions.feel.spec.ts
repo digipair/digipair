@@ -9,7 +9,7 @@ describe('getEnv in FEEL expressions', () => {
   const VAR_NAME = 'DIGIPAIR_TEST_GET_ENV_FEEL';
 
   beforeAll(() => {
-    config.set('FUNCTIONS', ENV_FUNCTIONS);
+    config.set('DIGIPAIR_FUNCTIONS', ENV_FUNCTIONS);
   });
 
   afterEach(() => {

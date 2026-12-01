@@ -4,7 +4,7 @@ import { existsSync, promises } from 'fs';
 import * as path from 'path';
 import { ENV_FUNCTIONS } from './functions/env.functions';
 
-config.set('FUNCTIONS', ENV_FUNCTIONS);
+config.set('DIGIPAIR_FUNCTIONS', ENV_FUNCTIONS);
 
 config.set('ALIAS', [
   {
