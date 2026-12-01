@@ -53,6 +53,17 @@ class WebInteractService {
     window.location.reload();
   }
 
+  // Re-renders the page without reloading it when the page supports it (skill-web), reloads otherwise
+  async refresh(_params: any, _pinsSettingsList: PinsSettings[], _context: any): Promise<any> {
+    const refreshPage = (window as any).__digipairRefresh;
+
+    if (typeof refreshPage === 'function') {
+      await refreshPage();
+    } else {
+      window.location.reload();
+    }
+  }
+
   async upload(params: any, _pinsSettingsList: PinsSettings[], _context: any): Promise<any> {
     const { accept = '*' } = params;
 
@@ -154,6 +165,9 @@ export const goTo = (params: any, pinsSettingsList: PinsSettings[], context: any
 
 export const reload = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
   new WebInteractService().reload(params, pinsSettingsList, context);
+
+export const refresh = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
+  new WebInteractService().refresh(params, pinsSettingsList, context);
 
 export const upload = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
   new WebInteractService().upload(params, pinsSettingsList, context);

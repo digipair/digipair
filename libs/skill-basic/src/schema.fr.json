@@ -56,6 +56,61 @@
         }
       }
     },
+    "/sort": {
+      "post": {
+        "tags": [
+          "web",
+          "service",
+          "spatial"
+        ],
+        "summary": "Trier une liste",
+        "description": "Trie une liste de valeurs ou d'objets. Les chaînes sont comparées sans tenir compte de la casse et les valeurs vides sont placées à la fin.",
+        "parameters": [
+          {
+            "name": "value",
+            "summary": "Liste",
+            "required": true,
+            "description": "Liste à trier",
+            "schema": {
+              "type": "array",
+              "items": {}
+            }
+          },
+          {
+            "name": "path",
+            "summary": "Chemin",
+            "required": false,
+            "description": "Chemin du champ sur lequel trier (ex. infos.name). Trie sur les valeurs elles-mêmes si vide",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "order",
+            "summary": "Ordre",
+            "required": false,
+            "description": "asc (par défaut) ou desc",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-events": [],
+        "responses": {
+          "200": {
+            "description": "Liste triée (la liste fournie n'est pas modifiée)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/setVariable": {
       "post": {
         "tags": [

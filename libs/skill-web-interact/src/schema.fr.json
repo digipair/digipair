@@ -187,6 +187,15 @@
         "x-events": []
       }
     },
+    "/refresh": {
+      "post": {
+        "tags": ["web", "boost"],
+        "summary": "Rafraîchir la page actuelle",
+        "description": "Recharge les données et réaffiche la page actuelle sans la recharger (recharge complète si la page ne le permet pas)",
+        "parameters": [],
+        "x-events": []
+      }
+    },
     "/upload": {
       "post": {
         "tags": ["web"],
