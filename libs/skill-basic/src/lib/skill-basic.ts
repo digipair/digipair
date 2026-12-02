@@ -106,6 +106,14 @@ class BasicService {
     const uuid = v4();
     return uuid;
   }
+
+  async throwError(params: any, _pinsSettingsList: PinsSettings[], _context: any) {
+    const { message, name, cause, code } = params;
+    const error = new Error(message, cause !== undefined ? { cause } : undefined);
+    if (name !== undefined) error.name = name;
+    if (code !== undefined) (error as any).code = code;
+    throw error;
+  }
 }
 
 export const transform = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
@@ -137,3 +145,6 @@ export const trycatch = (params: any, pinsSettingsList: PinsSettings[], context:
 
 export const uuid = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
   new BasicService().uuid(params, pinsSettingsList, context);
+
+export const throwError = (params: any, pinsSettingsList: PinsSettings[], context: any) =>
+  new BasicService().throwError(params, pinsSettingsList, context);

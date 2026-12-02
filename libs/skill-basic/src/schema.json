@@ -407,6 +407,68 @@
         }
       }
     },
+    "/throwError": {
+      "post": {
+        "tags": [
+          "web",
+          "service",
+          "spatial"
+        ],
+        "summary": "Throw an error",
+        "description": "Throws an error to be caught by a try-catch block.",
+        "parameters": [
+          {
+            "name": "message",
+            "summary": "Message",
+            "required": true,
+            "description": "Error message",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "summary": "Name",
+            "required": false,
+            "description": "Error name (e.g. ValidationError)",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cause",
+            "summary": "Cause",
+            "required": false,
+            "description": "Underlying cause of the error",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "code",
+            "summary": "Code",
+            "required": false,
+            "description": "Error code (e.g. ENOENT, 404)",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-events": [],
+        "responses": {
+          "200": {
+            "description": "Never returns — always throws",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/uuid": {
       "post": {
         "tags": [
