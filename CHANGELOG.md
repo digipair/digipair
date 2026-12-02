@@ -1,3 +1,13 @@
+## 0.147.0 (2026-12-02)
+
+### 🚀 Features
+
+- add throwError management ([c3e3a59b](https://github.com/digipair/digipair/commit/c3e3a59b))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
 ## 0.146.1 (2026-11-27)
 
 This was a version bump only, there were no code changes.
