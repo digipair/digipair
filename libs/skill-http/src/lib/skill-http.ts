@@ -43,7 +43,8 @@ class HttpService {
       headers: requestHeaders,
       body,
     });
-    if (!response.ok) throw new Error('[SKILL-HTTP] REQUEST FAILED: ' + response.status);
+    if (!response.ok)
+      throw new Error(`[SKILL-HTTP] REQUEST FAILED: [${response.status}] ${response.statusText} - ${await response.text()}`);
 
     if (this.type === 'json' || this.type === 'text') {
       const responseText = await response.text();
@@ -55,7 +56,8 @@ class HttpService {
     } else if (this.type === 'base64') {
       const arrayBuffer = await response.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
-      result = 'data:' + response.headers.get('content-type') + ';base64,' + buffer.toString('base64');
+      result =
+        'data:' + response.headers.get('content-type') + ';base64,' + buffer.toString('base64');
     } else {
       const arrayBuffer = await response.arrayBuffer();
       const buffer = Buffer.from(arrayBuffer);
