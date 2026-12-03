@@ -44,7 +44,7 @@ class HttpService {
       body,
     });
     if (!response.ok)
-      throw new Error(`[SKILL-HTTP] REQUEST FAILED: [${response.status}] ${response.statusText} - ${await response.text()}`);
+      throw new Error(`[SKILL-HTTP] REQUEST FAILED: [${method}] ${url} - [${response.status}] ${response.statusText} - ${await response.text()}`);
 
     if (this.type === 'json' || this.type === 'text') {
       const responseText = await response.text();
