@@ -1,3 +1,13 @@
+## 0.147.2 (2026-12-03)
+
+### 🚀 Features
+
+- update http error infos ([45eadac1](https://github.com/digipair/digipair/commit/45eadac1))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
 ## 0.147.1 (2026-12-03)
 
 ### 🚀 Features
