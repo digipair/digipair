@@ -1,3 +1,13 @@
+## 0.147.1 (2026-12-03)
+
+### 🚀 Features
+
+- update http error infos ([e43b51fae](https://github.com/digipair/digipair/commit/e43b51fae))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
 ## 0.147.0 (2026-12-02)
 
 ### 🚀 Features
