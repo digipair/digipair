@@ -1,3 +1,13 @@
+## 0.148.0 (2026-12-03)
+
+### 🚀 Features
+
+- improve http error management ([3aeab5e8](https://github.com/digipair/digipair/commit/3aeab5e8))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
 ## 0.147.2 (2026-12-03)
 
 ### 🚀 Features
