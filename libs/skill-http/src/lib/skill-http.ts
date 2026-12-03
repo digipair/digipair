@@ -18,6 +18,7 @@ class HttpService {
     data: any,
     headers: any,
     signal: AbortSignal,
+    throwOnError = true,
   ): Promise<any> {
     const requestHeaders = {
       Accept: this.type === 'json' ? 'application/json' : '*/*',
@@ -43,8 +44,11 @@ class HttpService {
       headers: requestHeaders,
       body,
     });
-    if (!response.ok)
-      throw new Error(`[SKILL-HTTP] REQUEST FAILED: [${method}] ${url} - [${response.status}] ${response.statusText} - ${await response.text()}`);
+    if (!response.ok) {
+      if (throwOnError)
+        throw new Error(`[SKILL-HTTP] REQUEST FAILED: [${method}] ${url} - [${response.status}] ${response.statusText} - ${await response.text()}`);
+      return null;
+    }
 
     if (this.type === 'json' || this.type === 'text') {
       const responseText = await response.text();
@@ -68,37 +72,37 @@ class HttpService {
   }
 
   async create(params: any, _pinsSettingsList: PinsSettings[], context: any): Promise<any> {
-    const { path, body = {}, headers = {} } = params;
-    return await this.call(path, 'POST', body, headers, context.protected?.signal);
+    const { path, body = {}, headers = {}, throwOnError = true } = params;
+    return await this.call(path, 'POST', body, headers, context.protected?.signal, throwOnError);
   }
 
   async read(params: any, _pinsSettingsList: PinsSettings[], context: any): Promise<any> {
-    const { path, headers = {} } = params;
-    return await this.call(path, 'GET', null, headers, context.protected?.signal);
+    const { path, headers = {}, throwOnError = true } = params;
+    return await this.call(path, 'GET', null, headers, context.protected?.signal, throwOnError);
   }
 
   async update(params: any, _pinsSettingsList: PinsSettings[], context: any): Promise<any> {
-    const { path, body = {}, headers = {} } = params;
-    return await this.call(path, 'PUT', body, headers, context.protected?.signal);
+    const { path, body = {}, headers = {}, throwOnError = true } = params;
+    return await this.call(path, 'PUT', body, headers, context.protected?.signal, throwOnError);
   }
 
   async partialUpdate(params: any, _pinsSettingsList: PinsSettings[], context: any): Promise<any> {
-    const { path, body = {}, headers = {} } = params;
-    return await this.call(path, 'PATCH', body, headers, context.protected?.signal);
+    const { path, body = {}, headers = {}, throwOnError = true } = params;
+    return await this.call(path, 'PATCH', body, headers, context.protected?.signal, throwOnError);
   }
 
   async remove(params: any, _pinsSettingsList: PinsSettings[], context: any): Promise<any> {
-    const { path, headers = {} } = params;
-    return await this.call(path, 'DELETE', null, headers, context.protected?.signal);
+    const { path, headers = {}, throwOnError = true } = params;
+    return await this.call(path, 'DELETE', null, headers, context.protected?.signal, throwOnError);
   }
 
   async request(params: any, _pinsSettingsList: PinsSettings[], context: any): Promise<any> {
-    const { path, method = 'GET', body = null, headers = {} } = params;
-    return await this.call(path, method, body, headers, context.protected?.signal);
+    const { path, method = 'GET', body = null, headers = {}, throwOnError = true } = params;
+    return await this.call(path, method, body, headers, context.protected?.signal, throwOnError);
   }
 
   async upload(params: any, _pinsSettingsList: PinsSettings[], context: any): Promise<any> {
-    const { path, parameters, method = 'POST', headers = {} } = params;
+    const { path, parameters, method = 'POST', headers = {}, throwOnError = true } = params;
     const formData = typeof window !== 'undefined' ? new FormData() : new FormDataNode();
 
     let result: any;
@@ -124,7 +128,11 @@ class HttpService {
       },
       body: formData.getBuffer(),
     });
-    if (!response.ok) throw new Error('[SKILL-HTTP] REQUEST FAILED: ' + response.status);
+    if (!response.ok) {
+      if (throwOnError)
+        throw new Error(`[SKILL-HTTP] REQUEST FAILED: [${method}] ${path} - [${response.status}] ${response.statusText} - ${await response.text()}`);
+      return null;
+    }
 
     if (this.type === 'json') {
       result = await response.json();

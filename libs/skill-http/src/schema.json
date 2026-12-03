@@ -57,6 +57,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "throwOnError",
+            "summary": "Throw on error",
+            "required": false,
+            "description": "Throw an error if the request fails (default: true)",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "x-events": [],
@@ -128,6 +137,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "throwOnError",
+            "summary": "Throw on error",
+            "required": false,
+            "description": "Throw an error if the request fails (default: true)",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "x-events": [],
@@ -189,6 +207,15 @@
             "description": "Expected response type",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "throwOnError",
+            "summary": "Throw on error",
+            "required": false,
+            "description": "Throw an error if the request fails (default: true)",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -261,6 +288,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "throwOnError",
+            "summary": "Throw on error",
+            "required": false,
+            "description": "Throw an error if the request fails (default: true)",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "x-events": [],
@@ -332,6 +368,15 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "throwOnError",
+            "summary": "Throw on error",
+            "required": false,
+            "description": "Throw an error if the request fails (default: true)",
+            "schema": {
+              "type": "boolean"
+            }
           }
         ],
         "x-events": [],
@@ -393,6 +438,15 @@
             "description": "Expected response type",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "throwOnError",
+            "summary": "Throw on error",
+            "required": false,
+            "description": "Throw an error if the request fails (default: true)",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -476,6 +530,15 @@
             "description": "Expected response type",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "throwOnError",
+            "summary": "Throw on error",
+            "required": false,
+            "description": "Throw an error if the request fails (default: true)",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
