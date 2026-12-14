@@ -1,3 +1,13 @@
+## 0.146.2 (2026-12-14)
+
+### 🚀 Features
+
+- fix temporal got issue ([870c3f9a](https://github.com/digipair/digipair/commit/870c3f9a))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
 ## 0.148.0 (2026-12-03)
 
 ### 🚀 Features
