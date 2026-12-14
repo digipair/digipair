@@ -88,18 +88,18 @@ async function executePins(
   } else if (settings.element === 'stop') {
     throw 'DIGIPAIR_WORKFLOW_STOP';
   } else if (settings.element === 'goto') {
-    const step = steps
-      .filter(current => !!current.properties?.['name'])
-      .findIndex(
-        current => (current.properties as any)['name'] === (settings.properties as any)['target'],
-      );
+    const target = (settings.properties as any)['target'];
+    const step = steps.findIndex(current => (current.properties as any)?.['name'] === target);
 
     if (step <= -1) {
       throw new ApplicationFailure('[SKILL-TEMPORAL] GOTO FAILED - STEP NOT FOUND', null, null, [
-        (settings.properties as any)['target'],
+        target,
       ]);
     }
-    result = state.step = step;
+
+    // la boucle principale incrémente state.step après ce pas : on se place juste avant la cible
+    state.step = step - 1;
+    result = step;
   } else if (settings.element === 'activity') {
     try {
       result = await executePinsList({
