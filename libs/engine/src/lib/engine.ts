@@ -32,7 +32,7 @@ const DIGIPAIR_FUNCTIONS = {
   snakeCase: (value: string) => snakeCase(value),
 };
 
-type CONFIG_KEY = 'BASE_URL' | 'LIBRARIES' | 'ALIAS' | 'LOGGER';
+type CONFIG_KEY = 'BASE_URL' | 'LIBRARIES' | 'ALIAS' | 'LOGGER' | 'DIGIPAIR_FUNCTIONS';
 const globalInstance: any = typeof window === 'undefined' ? global : window;
 const _config = (globalInstance.__DIGIPAIR_CONFIG__ = globalInstance.__DIGIPAIR_CONFIG__ ?? {
   LIBRARIES: {} as { [key: string]: any },
@@ -54,7 +54,10 @@ const isPinsSettings = (value: any): boolean => {
 
 export const config = {
   set: (key: CONFIG_KEY, value: any) => {
-    _config[key] = key === 'LIBRARIES' && _config[key] ? { ..._config[key], ...value } : value;
+    _config[key] =
+      (key === 'LIBRARIES' || key === 'DIGIPAIR_FUNCTIONS') && _config[key]
+        ? { ..._config[key], ...value }
+        : value;
   },
   log: (level: string, path: string, message: string, context: any, data?: any) =>
     _config.LOGGER(level, path, message, context, data),
