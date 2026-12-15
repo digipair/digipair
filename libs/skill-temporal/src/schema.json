@@ -478,13 +478,15 @@
             }
           },
           {
-            "name": "excludeVariables",
-            "summary": "Exclude variables",
+            "name": "excludeContext",
+            "summary": "Exclude from context",
             "required": false,
-            "description": "Do not send the variables of the calling reasoning to the workflow context (reduces the size of the Temporal history when the steps do not use variables)",
+            "description": "Context paths not sent to the workflow (e.g. \"variables\", \"privates.ACTIONS\"): reduces the size of the Temporal history when the steps do not use them. An object is emptied, any other value is removed.",
             "schema": {
-              "type": "boolean",
-              "default": false
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -616,13 +618,15 @@
           }
         },
         {
-          "name": "excludeVariables",
-          "summary": "Exclude variables",
+          "name": "excludeContext",
+          "summary": "Exclude from context",
           "required": false,
-          "description": "Do not send the variables of the calling reasoning to the workflow context (reduces the size of the Temporal history when the steps do not use variables)",
+          "description": "Context paths not sent to the workflow (e.g. \"variables\", \"privates.ACTIONS\"): reduces the size of the Temporal history when the steps do not use them. An object is emptied, any other value is removed.",
           "schema": {
-            "type": "boolean",
-            "default": false
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       ],

@@ -478,13 +478,15 @@
             }
           },
           {
-            "name": "excludeVariables",
-            "summary": "Exclure les variables",
+            "name": "excludeContext",
+            "summary": "Exclure du contexte",
             "required": false,
-            "description": "N'envoie pas les variables du raisonnement appelant dans le contexte du workflow (réduit la taille de l'historique Temporal quand les étapes n'utilisent pas les variables)",
+            "description": "Chemins du contexte non envoyés au workflow (ex : \"variables\", \"privates.ACTIONS\") : réduit la taille de l'historique Temporal quand les étapes ne les utilisent pas. Un objet est vidé, toute autre valeur est supprimée.",
             "schema": {
-              "type": "boolean",
-              "default": false
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           }
         ],
@@ -616,13 +618,15 @@
           }
         },
         {
-          "name": "excludeVariables",
-          "summary": "Exclure les variables",
+          "name": "excludeContext",
+          "summary": "Exclure du contexte",
           "required": false,
-          "description": "N'envoie pas les variables du raisonnement appelant dans le contexte du workflow (réduit la taille de l'historique Temporal quand les étapes n'utilisent pas les variables)",
+          "description": "Chemins du contexte non envoyés au workflow (ex : \"variables\", \"privates.ACTIONS\") : réduit la taille de l'historique Temporal quand les étapes ne les utilisent pas. Un objet est vidé, toute autre valeur est supprimée.",
           "schema": {
-            "type": "boolean",
-            "default": false
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       ],

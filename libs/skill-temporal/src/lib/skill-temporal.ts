@@ -76,6 +76,30 @@ class TemporalService {
     return result;
   }
 
+  // retire des chemins du contexte (ex: "variables", "privates.ACTIONS")
+  // un objet est vidé plutôt que supprimé (ex: variables reste utilisable par setVariable)
+  // à appeler sur une copie : l'objet est modifié en place
+  private excludeContextPaths(obj: any, paths: string[]): any {
+    for (const path of paths) {
+      const keys = path.split('.');
+      const last = keys.pop() as string;
+      const parent = keys.reduce((current, key) => current?.[key], obj);
+
+      if (!parent || typeof parent !== 'object' || !(last in parent)) {
+        continue;
+      }
+
+      const value = parent[last];
+      if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
+        parent[last] = {};
+      } else {
+        delete parent[last];
+      }
+    }
+
+    return obj;
+  }
+
   async workflow(params: any, _pinsSettingsList: PinsSettings[], context: any): Promise<any> {
     const {
       id,
@@ -84,7 +108,7 @@ class TemporalService {
       options = context.privates.TEMPORAL_OPTIONS ?? {},
       cancelSteps = [],
       failureSteps = [],
-      excludeVariables = false,
+      excludeContext = [],
     } = params;
     const prefix =
       context.privates.TEMPORAL_PREFIX ??
@@ -110,9 +134,11 @@ class TemporalService {
         {
           steps,
           // le contexte est renvoyé à chaque activité et stocké dans l'historique Temporal :
-          // excludeVariables évite d'y embarquer les variables du raisonnement appelant
-          context: this.removeProtectedRecursively(
-            excludeVariables ? { ...context, variables: {} } : context,
+          // excludeContext évite d'y embarquer ce dont les étapes n'ont pas besoin
+          // (removeProtectedRecursively renvoie une copie : le contexte appelant n'est pas modifié)
+          context: this.excludeContextPaths(
+            this.removeProtectedRecursively(context),
+            excludeContext,
           ),
           data,
           options: workflowOptions,
