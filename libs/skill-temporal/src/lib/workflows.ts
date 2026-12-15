@@ -110,10 +110,11 @@ async function executePins(
       if (isCancellation(error)) {
         throw error;
       }
+      // pas de context dans les détails : il serait stocké dans l'historique Temporal
+      // et renvoyé une seconde fois aux failureSteps (qui reçoivent déjà le context)
       throw new ApplicationFailure('[SKILL-TEMPORAL] EXECUTEPINS FAILED', null, null, [
         error,
         settings,
-        context,
       ]);
     }
   }
