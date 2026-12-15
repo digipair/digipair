@@ -1,3 +1,15 @@
+## 0.148.2 (2026-12-15)
+
+### 🚀 Features
+
+- remove unrequired temporal variables ([c5b3936a](https://github.com/digipair/digipair/commit/c5b3936a))
+- remove unrequired temporal variables ([702166ac](https://github.com/digipair/digipair/commit/702166ac))
+- remove unrequired temporal variables ([1d65599f](https://github.com/digipair/digipair/commit/1d65599f))
+
+### ❤️ Thank You
+
+- Marc BUILS
+
 ## 0.148.1 (2026-12-14)
 
 ### 🚀 Features
