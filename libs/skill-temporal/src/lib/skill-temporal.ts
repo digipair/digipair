@@ -84,6 +84,7 @@ class TemporalService {
       options = context.privates.TEMPORAL_OPTIONS ?? {},
       cancelSteps = [],
       failureSteps = [],
+      excludeVariables = false,
     } = params;
     const prefix =
       context.privates.TEMPORAL_PREFIX ??
@@ -108,7 +109,11 @@ class TemporalService {
       args: [
         {
           steps,
-          context: this.removeProtectedRecursively(context),
+          // le contexte est renvoyé à chaque activité et stocké dans l'historique Temporal :
+          // excludeVariables évite d'y embarquer les variables du raisonnement appelant
+          context: this.removeProtectedRecursively(
+            excludeVariables ? { ...context, variables: {} } : context,
+          ),
           data,
           options: workflowOptions,
           cancelSteps,

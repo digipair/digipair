@@ -476,6 +476,16 @@
                 "$ref": "https://schemas.digipair.ai/pinsSettings"
               }
             }
+          },
+          {
+            "name": "excludeVariables",
+            "summary": "Exclude variables",
+            "required": false,
+            "description": "Do not send the variables of the calling reasoning to the workflow context (reduces the size of the Temporal history when the steps do not use variables)",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
           }
         ],
         "responses": {
@@ -603,6 +613,16 @@
             "items": {
               "$ref": "https://schemas.digipair.ai/pinsSettings"
             }
+          }
+        },
+        {
+          "name": "excludeVariables",
+          "summary": "Exclude variables",
+          "required": false,
+          "description": "Do not send the variables of the calling reasoning to the workflow context (reduces the size of the Temporal history when the steps do not use variables)",
+          "schema": {
+            "type": "boolean",
+            "default": false
           }
         }
       ],
