@@ -2279,14 +2279,6 @@
               "properties": {
                 "value": "FEEL: for f in distinct values(variables.reasonings[item.metadata.folder != null].metadata.folder) return { name: f, color: if variables.reasonings[item.metadata.folder = f and item.metadata.folderColor != null].metadata.folderColor[1] = null then \"#8B97A1\" else variables.reasonings[item.metadata.folder = f and item.metadata.folderColor != null].metadata.folderColor[1], items: variables.reasonings[item.metadata.folder = f] }"
               }
-            },
-            {
-              "library": "@digipair/skill-basic",
-              "element": "sort",
-              "properties": {
-                "value": "FEEL: previous",
-                "path": "name"
-              }
             }
           ]
         }
