@@ -280,31 +280,6 @@
                           "conditions": {
                             "each": "FEEL: get entries(variables.digipair.libraries)[substring(item.key, 1, 9) = \"digipair:\"]"
                           }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "metadata",
-                                "properties": {
-                                  "digipair": "FEEL: substring(item.info.title, 10)"
-                                }
-                              },
-                              {
-                                "library": "@digipair/skill-basic",
-                                "element": "transform",
-                                "properties": {
-                                  "value": "FEEL: context put(item, \"metadata\", previous)"
-                                }
-                              }
-                            ]
-                          },
-                          "conditions": {
-                            "each": "FEEL: previous"
-                          }
                         }
                       ]
                     }
@@ -322,7 +297,7 @@
                               "library": "{{parent.item.info.title}}",
                               "element": "FEEL: substring(item.key,2)",
                               "summary": "{{item.value.summary}}",
-                              "avatar": "FEEL: parent.item.metadata.avatar"
+                              "avatar": "FEEL: \"/avatars/\" + substring(parent.item.info.title, 10)"
                             }
                           },
                           "conditions": {

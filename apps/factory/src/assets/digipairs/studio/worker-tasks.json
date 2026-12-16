@@ -173,7 +173,7 @@
                     "library": "web",
                     "element": "img",
                     "properties": {
-                      "src": "FEEL: if\n  starts with(item.library, \"digipair:\")\nthen \n  (for tool in variables.tools return if tool.infos.id = substring(item.library, 10) then tool.metadata.avatar else null)[item != null][1]\nelse \n  \"/public/libraries/\" + item.library + \"/\" + item.element + \".svg\"",
+                      "src": "FEEL: if\n  starts with(item.library, \"digipair:\")\nthen \n  (for tool in variables.tools return if tool.infos.id = substring(item.library, 10) then \"/avatars/\" + tool.infos.id else null)[item != null][1]\nelse \n  \"/public/libraries/\" + item.library + \"/\" + item.element + \".svg\"",
                       "style": "height: 60px;",
                       "slot": "preview"
                     }
@@ -716,7 +716,7 @@
                     "library": "web",
                     "element": "img",
                     "properties": {
-                      "src": "FEEL: item.metadata.avatar",
+                      "src": "FEEL: \"/avatars/\" + item.infos.id",
                       "style": "height: 60px;",
                       "slot": "preview"
                     }
@@ -969,56 +969,10 @@
               "properties": {
                 "execute": [
                   {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
+                    "library": "@digipair/skill-editor",
+                    "element": "digipairsSummary",
                     "properties": {
-                      "execute": [
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "toolInfos",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "digipair",
-                                "properties": {
-                                  "digipair": "FEEL: item"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "toolMetadata",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "metadata",
-                                "properties": {
-                                  "digipair": "FEEL: item"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "value": {
-                              "infos": "FEEL: variables.toolInfos",
-                              "metadata": "FEEL: variables.toolMetadata"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    "conditions": {
-                      "each": "FEEL: for digipair in get entries(variables.digipair.libraries)[starts with(key, \"digipair:\")] return substring(digipair.key, 10)"
+                      "ids": "FEEL: if variables.digipair.libraries = null then [] else for digipair in get entries(variables.digipair.libraries)[starts with(key, \"digipair:\")] return substring(digipair.key, 10)"
                     }
                   }
                 ]
@@ -1039,56 +993,10 @@
               "properties": {
                 "execute": [
                   {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
+                    "library": "@digipair/skill-editor",
+                    "element": "digipairsSummary",
                     "properties": {
-                      "execute": [
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "toolInfos",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "digipair",
-                                "properties": {
-                                  "digipair": "FEEL: item"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "toolMetadata",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "metadata",
-                                "properties": {
-                                  "digipair": "FEEL: item"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "value": {
-                              "infos": "FEEL: variables.toolInfos",
-                              "metadata": "FEEL: variables.toolMetadata"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    "conditions": {
-                      "each": "FEEL: for digipair in get entries(variables.digipair.roles)[starts with(key, \"digipair:\")] return substring(digipair.key, 10)"
+                      "ids": "FEEL: if variables.digipair.roles = null then [] else for digipair in get entries(variables.digipair.roles)[starts with(key, \"digipair:\")] return substring(digipair.key, 10)"
                     }
                   }
                 ]
