@@ -254,18 +254,52 @@ class WebService {
         __PATH__: '${context.__PATH__}',
       };
 
-      await executePinsList(${JSON.stringify(
+      const browserInitialize = ${JSON.stringify(
         this.prepareBrowserPinsSettings('browserInitialize', browserInitialize),
-      )}, context, context.__PATH__ + '.browserInitialize');
-      
+      )};
       const pinsList = ${JSON.stringify(this.prepareBrowserPinsSettings('body', body))};
-      document.querySelectorAll('body > [data-digipair-pins]').forEach((element) => element.remove()); // Remove SSR elements
-      for (let i = 0; i < pinsList.length; i++) {
-        const item = pinsList[i];
-        await generateElementFromPins(item, document.body, { ...context, data: ${JSON.stringify(
-          preparedData,
-        )} });
-      }
+      const data = ${JSON.stringify(preparedData)};
+      const initialVariables = JSON.stringify(context.variables);
+
+      // Runs browserInitialize then renders the body; called on load and on each refresh
+      const render = async () => {
+        await executePinsList(browserInitialize, context, context.__PATH__ + '.browserInitialize');
+
+        // Remove SSR elements and elements from a previous render
+        document
+          .querySelectorAll('body > [data-digipair-pins], body > [data-digipair-rendered]')
+          .forEach((element) => element.remove());
+
+        const existingElements = new Set(document.body.children);
+        for (let i = 0; i < pinsList.length; i++) {
+          await generateElementFromPins(pinsList[i], document.body, { ...context, data });
+        }
+        Array.from(document.body.children)
+          .filter((element) => !existingElements.has(element))
+          .forEach((element) => element.setAttribute('data-digipair-rendered', ''));
+      };
+
+      // Targeted refresh (skill-web-interact "refresh"): reloads the data and re-renders the body
+      // without reloading the page, keeping the scroll position and the open <details id="...">
+      window.__digipairRefresh = async () => {
+        const scrollX = window.scrollX;
+        const scrollY = window.scrollY;
+        const openDetails = new Map(
+          Array.from(document.querySelectorAll('details[id]')).map((element) => [element.id, element.open]),
+        );
+
+        context.variables = JSON.parse(initialVariables);
+        await render();
+
+        document.querySelectorAll('details[id]').forEach((element) => {
+          if (openDetails.has(element.id)) {
+            element.open = openDetails.get(element.id);
+          }
+        });
+        window.scrollTo(scrollX, scrollY);
+      };
+
+      await render();
 
       setTimeout(async () => {
         await executePinsList(${JSON.stringify(
