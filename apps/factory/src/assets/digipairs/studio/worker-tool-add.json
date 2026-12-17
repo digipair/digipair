@@ -134,7 +134,7 @@
                     "library": "web",
                     "element": "img",
                     "properties": {
-                      "src": "FEEL: \"/avatars/\" + item.infos.id",
+                      "src": "FEEL: \"/studio/avatar/\" + item.infos.id",
                       "style": "height: 60px;",
                       "slot": "preview"
                     }

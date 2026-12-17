@@ -297,7 +297,7 @@
                               "library": "{{parent.item.info.title}}",
                               "element": "FEEL: substring(item.key,2)",
                               "summary": "{{item.value.summary}}",
-                              "avatar": "FEEL: \"/avatars/\" + substring(parent.item.info.title, 10)"
+                              "avatar": "FEEL: \"/studio/avatar/\" + substring(parent.item.info.title, 10)"
                             }
                           },
                           "conditions": {

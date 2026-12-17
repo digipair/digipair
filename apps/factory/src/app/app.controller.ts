@@ -1,7 +1,6 @@
-import { All, Body, Controller, Get, Param, Query, Req, Res } from '@nestjs/common';
+import { All, Body, Controller, Get, Query, Req, Res } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { promises } from 'fs';
-import { resolve } from 'path';
 import { AppService } from './app.service';
 
 @Controller()
@@ -17,27 +16,6 @@ export class AppController {
         res.status(404).send('File not found');
       }
     });
-  }
-
-  @Get('/avatars/:digipair')
-  async avatar(@Res() res: Response, @Param('digipair') digipair: string) {
-    // Served as a file so the browser caches it (ETag / Last-Modified) instead of
-    // receiving every avatar inlined in base64 on each studio list load.
-    if (!/^[a-zA-Z0-9_-]+$/.test(digipair)) {
-      res.status(404).send('File not found');
-      return;
-    }
-
-    const assets = resolve(process.env.DIGIPAIR_FACTORY_PATH || './factory');
-    res.sendFile(
-      `${assets}/digipairs/${digipair}/avatar.png`,
-      { headers: { 'Cache-Control': 'no-cache' } },
-      err => {
-        if (err && !res.headersSent) {
-          res.status(404).send('File not found');
-        }
-      },
-    );
   }
 
   @All('*')

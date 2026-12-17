@@ -173,7 +173,7 @@
                     "library": "web",
                     "element": "img",
                     "properties": {
-                      "src": "FEEL: if\n  starts with(item.library, \"digipair:\")\nthen \n  (for tool in variables.tools return if tool.infos.id = substring(item.library, 10) then \"/avatars/\" + tool.infos.id else null)[item != null][1]\nelse \n  \"/public/libraries/\" + item.library + \"/\" + item.element + \".svg\"",
+                      "src": "FEEL: if\n  starts with(item.library, \"digipair:\")\nthen \n  (for tool in variables.tools return if tool.infos.id = substring(item.library, 10) then \"/studio/avatar/\" + tool.infos.id else null)[item != null][1]\nelse \n  \"/public/libraries/\" + item.library + \"/\" + item.element + \".svg\"",
                       "style": "height: 60px;",
                       "slot": "preview"
                     }
@@ -716,7 +716,7 @@
                     "library": "web",
                     "element": "img",
                     "properties": {
-                      "src": "FEEL: \"/avatars/\" + item.infos.id",
+                      "src": "FEEL: \"/studio/avatar/\" + item.infos.id",
                       "style": "height: 60px;",
                       "slot": "preview"
                     }

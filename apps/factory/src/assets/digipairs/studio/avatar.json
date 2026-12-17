@@ -1,0 +1,84 @@
+{
+  "description": "Sert l'avatar d'un digipair (/studio/avatar/<digipair>) en image, pour que le navigateur le mette en cache au lieu de le recevoir en base64 à chaque chargement des listes.",
+  "summary": "Avatar d'un digipair",
+  "library": "@digipair/skill-service",
+  "element": "service",
+  "metadata": {},
+  "properties": {
+    "execute": [
+      {
+        "library": "@digipair/skill-basic",
+        "element": "setVariable",
+        "properties": {
+          "name": "isValidDigipair",
+          "value": "FEEL: count(request.params) = 1 and matches(request.params[1], \"^[a-zA-Z0-9_-]+$\")"
+        }
+      },
+      {
+        "library": "@digipair/skill-basic",
+        "element": "setVariable",
+        "properties": {
+          "name": "avatar",
+          "execute": [
+            {
+              "library": "@digipair/skill-common",
+              "element": "avatar",
+              "properties": {
+                "digipair": "FEEL: request.params[1]"
+              }
+            }
+          ]
+        },
+        "conditions": {
+          "if": "FEEL: variables.isValidDigipair"
+        }
+      },
+      {
+        "library": "@digipair/skill-service",
+        "element": "headers",
+        "properties": {
+          "headers": {
+            "Content-Type": "image/png",
+            "Cache-Control": "no-cache"
+          }
+        },
+        "conditions": {
+          "if": "FEEL: variables.isValidDigipair"
+        }
+      },
+      {
+        "library": "@digipair/skill-basic",
+        "element": "base64ToBuffer",
+        "properties": {
+          "base64": "FEEL: variables.avatar"
+        },
+        "conditions": {
+          "if": "FEEL: variables.isValidDigipair"
+        }
+      },
+      {
+        "library": "@digipair/skill-service",
+        "element": "status",
+        "properties": {
+          "code": 404
+        },
+        "conditions": {
+          "if": "FEEL: not(variables.isValidDigipair)"
+        }
+      },
+      {
+        "library": "@digipair/skill-basic",
+        "element": "transform",
+        "properties": {
+          "value": "File not found"
+        },
+        "conditions": {
+          "if": "FEEL: not(variables.isValidDigipair)"
+        }
+      }
+    ]
+  },
+  "pins": [],
+  "digipair": "studio",
+  "id": "avatar"
+}
