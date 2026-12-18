@@ -1113,7 +1113,7 @@
                     "library": "web",
                     "element": "img",
                     "properties": {
-                      "src": "FEEL: item.metadata.avatar",
+                      "src": "FEEL: \"/studio/avatar/\" + item.infos.id",
                       "style": "height: 60px;",
                       "slot": "preview"
                     }
@@ -1422,56 +1422,10 @@
                     "element": "digipairs"
                   },
                   {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
+                    "library": "@digipair/skill-editor",
+                    "element": "digipairsSummary",
                     "properties": {
-                      "execute": [
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "infos",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "digipair",
-                                "properties": {
-                                  "digipair": "{{item}}"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "setVariable",
-                          "properties": {
-                            "name": "metadata",
-                            "execute": [
-                              {
-                                "library": "@digipair/skill-editor",
-                                "element": "metadata",
-                                "properties": {
-                                  "digipair": "{{item}}"
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "value": {
-                              "infos": "FEEL: variables.infos",
-                              "metadata": "FEEL: variables.metadata"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    "conditions": {
-                      "each": "FEEL:previous[starts with(item, \"tool-\") or starts with(item, \"role-tool-\")]"
+                      "ids": "FEEL:previous[starts with(item, \"tool-\") or starts with(item, \"role-tool-\")]"
                     }
                   }
                 ]
@@ -1485,38 +1439,7 @@
         "element": "setVariable",
         "properties": {
           "name": "digipairTools",
-          "execute": [
-            {
-              "library": "@digipair/skill-web",
-              "element": "executeFactory",
-              "properties": {
-                "execute": [
-                  {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
-                    "properties": {
-                      "execute": [
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "value": {
-                              "infos": "FEEL: item.infos",
-                              "metadata": "FEEL: item.metadata"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    "conditions": {
-                      "if": "FEEL: starts with(item.infos.digipair,\"tool-\")",
-                      "each": "FEEL: variables.digipairs"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "value": "FEEL: variables.digipairs[starts with(item.infos.digipair,\"tool-\")]"
         }
       },
       {
@@ -1524,38 +1447,7 @@
         "element": "setVariable",
         "properties": {
           "name": "digipairRoleTools",
-          "execute": [
-            {
-              "library": "@digipair/skill-web",
-              "element": "executeFactory",
-              "properties": {
-                "execute": [
-                  {
-                    "library": "@digipair/skill-basic",
-                    "element": "transform",
-                    "properties": {
-                      "execute": [
-                        {
-                          "library": "@digipair/skill-basic",
-                          "element": "transform",
-                          "properties": {
-                            "value": {
-                              "infos": "FEEL: item.infos",
-                              "metadata": "FEEL: item.metadata"
-                            }
-                          }
-                        }
-                      ]
-                    },
-                    "conditions": {
-                      "if": "FEEL: starts with(item.infos.digipair,\"role-tool-\")",
-                      "each": "FEEL: variables.digipairs"
-                    }
-                  }
-                ]
-              }
-            }
-          ]
+          "value": "FEEL: variables.digipairs[starts with(item.infos.digipair,\"role-tool-\")]"
         }
       },
       {

@@ -198,6 +198,51 @@
         "x-events": []
       }
     },
+    "/digipairsSummary": {
+      "post": {
+        "tags": [
+          "service"
+        ],
+        "summary": "List Digipairs Summary",
+        "descriptions": "Lists digipairs with lightweight information (id, name, description, metadata) read in parallel, without avatar or variables",
+        "parameters": [
+          {
+            "name": "path",
+            "summary": "Access Path",
+            "required": false,
+            "description": "Access path to the digipair's directory",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "prefixes",
+            "summary": "Prefixes",
+            "required": false,
+            "description": "Only keep digipairs whose name starts with one of these prefixes",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "ids",
+            "summary": "Digipair IDs",
+            "required": false,
+            "description": "Only read these digipairs (in this order) instead of listing the whole directory",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "x-events": []
+      }
+    },
     "/digipair": {
       "post": {
         "tags": [

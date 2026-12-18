@@ -198,6 +198,51 @@
         "x-events": []
       }
     },
+    "/digipairsSummary": {
+      "post": {
+        "tags": [
+          "service"
+        ],
+        "summary": "Résumé des digipairs",
+        "descriptions": "Liste les digipairs avec des informations légères (id, nom, description, metadata) lues en parallèle, sans avatar ni variables",
+        "parameters": [
+          {
+            "name": "path",
+            "summary": "Chemin d'accès",
+            "required": false,
+            "description": "Chemin d'accès vers le répertoire du digipair",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "prefixes",
+            "summary": "Préfixes",
+            "required": false,
+            "description": "Ne garde que les digipairs dont le nom commence par l'un de ces préfixes",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "ids",
+            "summary": "Identifiants des digipairs",
+            "required": false,
+            "description": "Ne lit que ces digipairs (dans cet ordre) au lieu de lister tout le répertoire",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "x-events": []
+      }
+    },
     "/digipair": {
       "post": {
         "tags": [
