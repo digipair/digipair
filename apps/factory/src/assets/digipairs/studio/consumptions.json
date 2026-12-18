@@ -223,7 +223,7 @@
                         "library": "@digipair/skill-web-spectrum",
                         "element": "sp-table-cell",
                         "properties": {
-                          "textContent": "FEEL: substring(fromTime(item.date), 12, 8)"
+                          "textContent": "FEEL: substring(fromTime(number(JSONstringify(item.date))), 12, 8)"
                         }
                       },
                       {
